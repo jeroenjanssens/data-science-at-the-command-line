@@ -4,6 +4,13 @@ project:
   # Files that pages link to, copied to _book
   resources:
     - resources/50-reasons.pdf
+    # Favicons (made by bin/make-favicons.py; linked in favicon.html)
+    - favicon.ico
+    - apple-touch-icon.png
+    - icon-192.png
+    - icon-512.png
+    - icon-512-maskable.png
+    - manifest.webmanifest
   # Writes _variables.yml with today's date for the page footer
   pre-render: bin/last-updated.sh
 
