@@ -9,4 +9,4 @@ This repository contains the full text, data, and scripts used in the second edi
 
 You can read the book for free at https://dsatcl.jeroenjanssens.com.
 
-You can also read it in your terminal, with `uvx dsatcl`. The same reader, `uvx tomes`, reads any book made with Quarto (see [reader/](reader/)).
+You can also read it in your terminal, with `uvx dsatcl` (see [dsatcl/](dsatcl/)). It's [tomes](https://tomes.jeroenjanssens.com), which reads any book made with Quarto, with this book built in.

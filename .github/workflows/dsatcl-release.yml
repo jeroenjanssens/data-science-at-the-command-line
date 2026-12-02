@@ -1,0 +1,159 @@
+name: Release dsatcl
+
+# Push a tag dsatcl-vX.Y.Z (matching dsatcl/Cargo.toml) to build dsatcl for
+# every platform, test the wheels, publish them to PyPI (trusted publishing,
+# environment `release`), and make a GitHub release with the binaries (the
+# Docker image downloads the musl ones). A manual run only builds and tests.
+on:
+  push:
+    tags: ["dsatcl-v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-tag:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.validate.outputs.version }}
+    steps:
+      - uses: actions/checkout@v5
+      - id: validate
+        run: |
+          CARGO_VERSION=$(grep -m1 '^version' dsatcl/Cargo.toml | cut -d'"' -f2)
+          if [[ "$GITHUB_REF" == refs/tags/* ]]; then
+            TAG="${GITHUB_REF#refs/tags/}"
+            if [[ "$TAG" != "dsatcl-v$CARGO_VERSION" ]]; then
+              echo "Tag $TAG doesn't match the version in dsatcl/Cargo.toml ($CARGO_VERSION)"
+              exit 1
+            fi
+          fi
+          echo "version=$CARGO_VERSION" >> "$GITHUB_OUTPUT"
+
+  wheels:
+    needs: validate-tag
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { runner: ubuntu-latest, target: x86_64-unknown-linux-gnu, manylinux: "2_28" }
+          - { runner: ubuntu-24.04-arm, target: aarch64-unknown-linux-gnu, manylinux: "2_28" }
+          - { runner: ubuntu-latest, target: x86_64-unknown-linux-musl, manylinux: musllinux_1_2 }
+          - { runner: ubuntu-24.04-arm, target: aarch64-unknown-linux-musl, manylinux: musllinux_1_2 }
+          - { runner: macos-15-intel, target: x86_64-apple-darwin }
+          - { runner: macos-latest, target: aarch64-apple-darwin }
+          - { runner: windows-latest, target: x86_64-pc-windows-msvc }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: PyO3/maturin-action@v1
+        with:
+          working-directory: dsatcl
+          target: ${{ matrix.target }}
+          manylinux: ${{ matrix.manylinux }}
+          args: --release --locked --out dist
+      - name: The binary on its own
+        shell: bash
+        working-directory: dsatcl
+        run: python3 ../.github/scripts/binary-from-wheel.py dist dsatcl ${{ matrix.target }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist-${{ matrix.target }}
+          path: dsatcl/dist
+
+  sdist:
+    needs: validate-tag
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: PyO3/maturin-action@v1
+        with:
+          working-directory: dsatcl
+          command: sdist
+          args: --out dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist-sdist
+          path: dsatcl/dist
+
+  smoke-test:
+    needs: wheels
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: dist-*
+          merge-multiple: true
+          path: dist
+      - uses: astral-sh/setup-uv@v6
+      - name: Install the wheel from this run and use it
+        shell: bash
+        run: |
+          uv venv
+          source .venv/bin/activate 2>/dev/null || source .venv/Scripts/activate
+          uv pip install --no-index --find-links dist dsatcl
+          dsatcl --version
+          dsatcl toc | head -5
+          dsatcl cat 5 --color never | head -5
+          dsatcl search csvsql -n 1
+
+  publish-pypi:
+    needs: [validate-tag, wheels, sdist, smoke-test]
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    environment:
+      name: release
+      url: https://pypi.org/project/dsatcl/
+    permissions:
+      id-token: write
+    steps:
+      - uses: astral-sh/setup-uv@v6
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: dist-*
+          merge-multiple: true
+          path: dist
+      - run: rm dist/dsatcl-*-*.tar.gz && ls -la dist
+      - run: uv publish --trusted-publishing always dist/*
+
+  smoke-test-pypi:
+    needs: [validate-tag, publish-pypi]
+    runs-on: ubuntu-latest
+    env:
+      VERSION: ${{ needs.validate-tag.outputs.version }}
+    steps:
+      - uses: astral-sh/setup-uv@v6
+      - run: |
+          for i in $(seq 1 30); do
+            if uvx --refresh "dsatcl==$VERSION" --version; then exit 0; fi
+            echo "Attempt $i: not on PyPI yet"; sleep 10
+          done
+          exit 1
+
+  github-release:
+    needs: [validate-tag, wheels, smoke-test]
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: dist-*
+          merge-multiple: true
+          path: dist
+      - run: cd dist && sha256sum dsatcl-*-*.tar.gz > SHA256SUMS && cat SHA256SUMS
+      - uses: softprops/action-gh-release@v2
+        with:
+          name: dsatcl ${{ needs.validate-tag.outputs.version }}
+          body: |
+            dsatcl lets you read Data Science at the Command Line in your terminal: `uvx dsatcl`.
+            It's [tomes](https://tomes.jeroenjanssens.com) with the book built in.
+          files: |
+            dist/dsatcl-*-*.tar.gz
+            dist/SHA256SUMS

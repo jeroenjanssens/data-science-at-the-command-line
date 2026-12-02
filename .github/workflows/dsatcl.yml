@@ -1,0 +1,45 @@
+name: dsatcl
+
+# Builds and tests dsatcl (the tomes reader with the book built in) whenever
+# it or the rendered book changes
+on:
+  push:
+    branches: [main]
+    paths:
+      - "dsatcl/**"
+      - "book/2.5e/_book/**"
+      - ".github/workflows/dsatcl.yml"
+  pull_request:
+    paths:
+      - "dsatcl/**"
+      - "book/2.5e/_book/**"
+      - ".github/workflows/dsatcl.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: dsatcl
+    steps:
+      - uses: actions/checkout@v5
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: dsatcl
+      - run: cargo build --release --locked
+      - name: Smoke test
+        shell: bash
+        run: |
+          ./target/release/dsatcl --version
+          ./target/release/dsatcl toc | head -5
+          ./target/release/dsatcl cat 5 --color never | head -5
+          ./target/release/dsatcl search csvsql -n 1

@@ -21,5 +21,5 @@ package-lock.json
 __pycache__/
 
 # The reader (Rust)
-/reader/target/
-/reader/dist/
+/dsatcl/target/
+/dsatcl/dist/

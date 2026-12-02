@@ -8,18 +8,10 @@ preview port="8000":
     @(sleep 1 && open "http://localhost:{{port}}") &
     python3 -m http.server {{port}} --bind 127.0.0.1 --directory {{book}}/_book
 
-# Read the book in the terminal, built from reader/ (arguments go to dsatcl)
+# Read the book in the terminal with dsatcl, built from dsatcl/ (arguments go to dsatcl)
 reader *args:
-    cd reader && cargo run --release --quiet -p dsatcl -- {{args}}
+    cd dsatcl && cargo run --release --quiet -- {{args}}
 
-# Read any Quarto book with tomes, built from reader/ (arguments go to tomes)
-tomes *args:
-    cd reader && cargo run --release --quiet -p tomes -- {{args}}
-
-# Test the reader
-reader-test:
-    cd reader && cargo test
-
-# Build the tomes and dsatcl wheels (in reader/target/wheels)
+# Build the dsatcl wheel (in dsatcl/target/wheels)
 reader-wheel:
-    cd reader && uvx maturin build --release && uvx maturin build --release -m dsatcl/Cargo.toml
+    cd dsatcl && uvx maturin build --release
