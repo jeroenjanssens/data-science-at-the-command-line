@@ -1,0 +1,176 @@
+---
+engine: markdown
+extensions:
+  term:
+    style:
+      # A bigger terminal for the reader, with a smaller font so it still fits
+      cols: 100
+      rows: 28
+      font-size: 0.66em
+---
+
+# Reading This Book in the Terminal {#reading-in-the-terminal .unnumbered}
+
+```{term}
+#| label: setup_history
+#| include: false
+ export CHAPTER="reader"
+ export HISTFILE=/history/history_${CHAPTER}
+ rm -f $HISTFILE
+ export TOMES_NO_QUERY=1 DSATCL_HOME="$(mktemp -d)"
+```
+
+You can also read this book in your terminal, right next to the command-line tools it's about.
+`dsatcl` is a program with the whole book inside it: the text, the figures, and every command and its output, with the same colors as on the website.
+You can copy a command, or run it in a terminal next to the book, without leaving the keyboard.
+It works offline, it starts in an instant, and it's already installed in the Docker image.
+
+## Installing
+
+Inside the Docker image from [Chapter 2](chapter-2-getting-started.qmd), `dsatcl` is already installed:
+
+```{term}
+dsatcl --version
+```
+
+On your own computer, the easiest way is with [uv](https://docs.astral.sh/uv/), which runs it without installing it first:
+
+```bash
+uvx dsatcl
+```
+
+`uv tool install dsatcl` installs it, and so does `pipx install dsatcl`.
+You don't need Python for anything else: the package only contains the program.
+There are also binaries for Linux, macOS, and Windows on [GitHub](https://github.com/jeroenjanssens/data-science-at-the-command-line/releases).
+
+## A First Look
+
+Run `dsatcl` to open the book where you left off, or `dsatcl -c 5` to open Chapter 5:
+
+```{term}
+#| label: open
+dsatcl -c 5 #! enter: false
+```
+
+```{term}
+#| label: open_screen
+#| fullscreen: true
+#| style.chrome: "dsatcl"
+enter #! literal: false, hold: 2
+```
+
+On the left is the outline: the chapters, and the sections of the chapter you're reading.
+The status line at the bottom shows where you are, where commands go (`▶`), the colors, and how far you are in the chapter.
+
+## Getting Around
+
+`dsatcl` uses the keys of Vim, so if you know Vim (or `less`), you'll feel at home:
+
+| Key | What |
+|---|---|
+| `j` `k` `Ctrl-d` `Ctrl-u` | Down and up a line, half a screen |
+| `gg` `G` | Top and bottom |
+| `]]` `[[` | Next and previous section |
+| `]c` `[c` | Next and previous code block |
+| `>` `<` | Next and previous chapter |
+| `Space e` | Show or hide the outline |
+| `za` | Fold a section, a callout, or long output |
+| `Ctrl-o` | Go back |
+| `?` | All keys |
+| `q` | Quit |
+
+The mouse works too: scroll with the wheel, and click links, sections in the outline, and figures.
+
+## Searching
+
+`/` searches the current chapter, and `Ctrl-p` searches the whole book.
+When you start with `@`, it searches the command-line tools, so `@csvsql` goes straight to its entry in the list of command-line tools:
+
+```{term}
+#| label: search
+#| fullscreen: true
+#| style.chrome: "dsatcl"
+ctrl-p #! literal: false
+csvsql #! enter: false, hold: 1
+```
+
+`Enter` goes to the line, and `n` goes to the next match.
+On the command line, `dsatcl tool csvsql` opens that entry right away.
+
+## Links and Footnotes
+
+`Enter` follows the link on the cursor line, and `f` shows a label for every link on the screen.
+Cross-references open in the reader; websites open in your browser.
+The references in this book are footnotes, and `K` shows them where you're reading.
+
+## Copying and Running Commands
+
+This is why I made `dsatcl`.
+`yc` copies the commands of the code block at the cursor, without the dollar signs and without the ➊ markers, so you can paste them right away.
+`s` sends them to a terminal instead: to another pane when you use tmux, and otherwise to a terminal inside the reader.
+`S` also runs them.
+
+```{term}
+#| label: escape
+#| include: false
+escape #! literal: false
+```
+
+```{term}
+#| label: send
+#| fullscreen: true
+#| style.chrome: "dsatcl"
+] #! enter: false
+c #! enter: false
+S #! enter: false, hold: 2
+```
+
+Inside the Docker image, the commands run right there.
+On your own computer, with Docker installed, `dsatcl` asks once whether to run them in the Docker image or on your computer.
+`Ctrl-w w` moves between the book and the terminal, and `Space t` shows or hides the terminal.
+
+## Colors
+
+By default, `dsatcl` uses the colors of your terminal, so the book looks like everything else in it.
+`Space c` switches to the colors of the book, and `Space l` switches between its light and dark colors.
+`Space k` gives code blocks a rounded border.
+
+```{term}
+#| label: colors
+#| fullscreen: true
+#| style.chrome: "dsatcl"
+ctrl-w #! literal: false
+w #! enter: false
+space #! literal: false
+l #! enter: false, hold: 1
+```
+
+Figures appear as images in terminals that support it, such as Kitty, Ghostty, WezTerm, and iTerm2.
+In other terminals, they're drawn with colored blocks.
+
+## Other Books
+
+`dsatcl` is [tomes](https://tomes.jeroenjanssens.com) with this book built in, and tomes reads any book made with Quarto.
+`Space o` lists free books, such as *R for Data Science* and *Python for Data Analysis*.
+
+```{term}
+#| label: quit
+#| include: false
+q #! enter: false
+```
+
+## On the Command Line
+
+`dsatcl` can also print parts of the book, which you can then combine with other command-line tools:
+
+```{term}
+dsatcl toc | head -n 12
+dsatcl search "word frequency" -n 3
+dsatcl commands 5 | head -n 8
+```
+
+`dsatcl cat 5 | less -R` lets you read a chapter with `less`.
+
+## A Demo
+
+{{< term-player src="dsatcl-demo.cast" >}}

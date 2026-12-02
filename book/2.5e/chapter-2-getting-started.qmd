@@ -95,6 +95,12 @@ If the following command produces an enthusiastic cow, then you know everything 
 cowsay "Let's moove\!"
 ```
 
+::: {.callout-tip}
+The Docker image also contains `dsatcl`, which lets you read this book in the terminal, right next to the tools.
+You can copy the commands from the book, or run them, without leaving the keyboard.
+See [Reading This Book in the Terminal](reading-in-the-terminal.qmd).
+:::
+
 If you want to get data in and out of the container, you can add a volume, which means that a local directory gets mapped to a directory inside the container.
 I recommend that you first create a new directory, navigate to this new directory, and then run the following when you're on macOS or Linux:
 

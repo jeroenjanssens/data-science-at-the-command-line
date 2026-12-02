@@ -1,0 +1,53 @@
+---
+title: "dsatcl: the demo in the book"
+# Render with dsatcl/demos/record.sh: it runs dsatcl in the book's Docker
+# image and writes dsatcl-demo.cast, which the appendix "Reading This Book in
+# the Terminal" plays (the HTML this makes isn't used)
+engine: markdown
+filters:
+  - term
+extensions:
+  term:
+    cache: false
+    record:
+      - dsatcl-demo.cast
+    typing:
+      speed: 500
+    prompt: "$"
+    docker:
+      image: datasciencetoolbox/dsatcl2e:latest
+      pull: always
+    init:
+      - '`export TOMES_NO_QUERY=1 DSATCL_HOME="$(mktemp -d)"`'
+      - clear
+    style:
+      cols: 100
+      rows: 28
+---
+
+```{term}
+#| typing: true
+dsatcl -c 5 #! enter: false, hold: 0.6
+```
+
+```{term}
+#| fullscreen: true
+enter #! literal: false, hold: 2.5
+ctrl-d #! literal: false, hold: 0.8
+] #! enter: false
+c #! enter: false, hold: 1
+y #! enter: false
+c #! enter: false, hold: 1.5
+S #! enter: false, hold: 3
+ctrl-w #! literal: false
+w #! enter: false, hold: 0.5
+ctrl-p #! literal: false, hold: 0.4
+@csvsql #! enter: false, typing: true, hold: 1.5
+enter #! literal: false, hold: 2
+ctrl-d #! literal: false, hold: 1.2
+space #! literal: false
+l #! enter: false, hold: 1.5
+space #! literal: false
+k #! enter: false, hold: 1.5
+q #! enter: false, hold: 0.5
+```

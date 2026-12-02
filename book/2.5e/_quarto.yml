@@ -4,6 +4,8 @@ project:
   # Files that pages link to, copied to _book
   resources:
     - resources/50-reasons.pdf
+    # The demo in reading-in-the-terminal.qmd (made by dsatcl/demos/record.sh)
+    - dsatcl-demo.cast
     # Favicons (made by bin/make-favicons.py; linked in favicon.html)
     - favicon.ico
     - apple-touch-icon.png
@@ -50,6 +52,7 @@ book:
     - chapter-9-modeling-data.qmd
     - chapter-10-polyglot-data-science.qmd
     - chapter-11-conclusion.qmd
+    - reading-in-the-terminal.qmd
     - list-of-command-line-tools.qmd
     - references.qmd
 

@@ -92,6 +92,8 @@ As a result, this book touches on many interesting topics which unfortunately ca
 Throughout the book, at the end of each chapter, there are suggestions for further exploration.
 It’s not required to read this material in order to follow along with the book, but when you are interested, you know that there’s much more to learn.
 
+You can also read this book in your terminal, right next to the command-line tools it's about; [Reading This Book in the Terminal](reading-in-the-terminal.qmd) explains how.
+
 ## Who This Book Is For {.unnumbered}
 
 This book makes just one assumption about you: that you work with data.
