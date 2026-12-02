@@ -1,0 +1,7 @@
+dsatcl --version
+dsatcl -c 5
+cd /data/ch05\
+l
+dsatcl toc | head -n 12
+dsatcl search "word frequency" -n 3
+dsatcl commands 5 | head -n 8

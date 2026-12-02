@@ -1,0 +1,1416 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="This thoroughly revised guide demonstrates how the flexibility of the command line can help you become a more efficient and productive data scientist. You’ll learn how to combine small yet powerful command-line tools to quickly obtain, scrub, explore, and model your data. To get you started, author Jeroen Janssens provides a Docker image packed with over 100 Unix power tools—useful whether you work with Windows, macOS, or Linux.">
+
+<title>Reading This Book in the Terminal – Data Science at the Command Line, 2e</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./list-of-command-line-tools.html" rel="next">
+<link href="./chapter-11-conclusion.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-c8c551e6f3193d712569b0b3e87f3232.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-d96b37388c6ce42d10ab3442bfd2e021.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-c8c551e6f3193d712569b0b3e87f3232.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/quarto-contrib/quarto-term-0.8.2/term.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/term-player-1.0/term-player.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<link rel="icon" href="./favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="DSatCL">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222222" media="(prefers-color-scheme: dark)">
+<style>
+body.quarto-light {
+  --term-fg: #c6d0f5;
+  --term-bg: #303446;
+  --term-0: #51576d;
+  --term-1: #e78284;
+  --term-2: #a6d189;
+  --term-3: #e5c890;
+  --term-4: #8caaee;
+  --term-5: #f4b8e4;
+  --term-6: #81c8be;
+  --term-7: #b5bfe2;
+  --term-8: #626880;
+  --term-9: #e78284;
+  --term-10: #a6d189;
+  --term-11: #e5c890;
+  --term-12: #8caaee;
+  --term-13: #f4b8e4;
+  --term-14: #81c8be;
+  --term-15: #a5adce;
+}
+
+body.quarto-dark {
+  --term-fg: #4c4f69;
+  --term-bg: #eff1f5;
+  --term-0: #5c5f77;
+  --term-1: #d20f39;
+  --term-2: #40a02b;
+  --term-3: #df8e1d;
+  --term-4: #1e66f5;
+  --term-5: #ea76cb;
+  --term-6: #179299;
+  --term-7: #acb0be;
+  --term-8: #6c6f85;
+  --term-9: #d20f39;
+  --term-10: #40a02b;
+  --term-11: #df8e1d;
+  --term-12: #1e66f5;
+  --term-13: #ea76cb;
+  --term-14: #179299;
+  --term-15: #bcc0cc;
+}
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/asciinema-player@3.9.0/dist/bundle/asciinema-player.min.css">
+<script src="https://cdn.jsdelivr.net/npm/asciinema-player@3.9.0/dist/bundle/asciinema-player.min.js"></script>
+
+
+<link rel="stylesheet" href="styles.css">
+<meta property="og:title" content="Reading This Book in the Terminal – Data Science at the Command Line, 2e">
+<meta property="og:description" content="This thoroughly revised guide demonstrates how the flexibility of the command line can help you become a more efficient and productive data scientist. You’ll learn how to combine small yet powerful command-line tools to quickly obtain, scrub, explore, and model your data. To get you started, author Jeroen Janssens provides a Docker image packed with over 100 Unix power tools—useful whether you work with Windows, macOS, or Linux.">
+<meta property="og:site_name" content="Data Science at the Command Line, 2e">
+<meta name="twitter:title" content="Reading This Book in the Terminal – Data Science at the Command Line, 2e">
+<meta name="twitter:description" content="This thoroughly revised guide demonstrates how the flexibility of the command line can help you become a more efficient and productive data scientist. You’ll learn how to combine small yet powerful command-line tools to quickly obtain, scrub, explore, and model your data. To get you started, author Jeroen Janssens provides a Docker image packed with over 100 Unix power tools—useful whether you work with Windows, macOS, or Linux.">
+<meta name="twitter:card" content="summary">
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const queryPrefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+    const darkModeDefault = queryPrefersDark.matches;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    queryPrefersDark.addEventListener("change", e => {
+      if(window.localStorage.getItem("quarto-color-scheme") !== null)
+        return;
+      const alternate = e.matches
+      toggleColorMode(alternate);
+      refreshSafariScrollbar();
+      localAlternateSentinel = e.matches ? 'alternate' : 'default'; // this is used alongside local storage!
+      toggleGiscusIfUsed(alternate, darkModeDefault);
+    });
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./reading-in-the-terminal.html">Reading This Book in the Terminal</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Data Science at the Command Line, 2e</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/jeroenjanssens/data-science-at-the-command-line/tree/main/book/2.5e/" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Welcome</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./foreword.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Foreword</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./preface.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-1-introduction.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-2-getting-started.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Getting Started</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-3-obtaining-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Obtaining Data</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-4-creating-command-line-tools.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Creating Command-line Tools</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-5-scrubbing-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Scrubbing Data</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-6-project-management-with-make.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Project Management with Make</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-7-exploring-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Exploring Data</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-8-parallel-pipelines.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Parallel Pipelines</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-9-modeling-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Modeling Data</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-10-polyglot-data-science.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Polyglot Data Science</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-11-conclusion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Conclusion</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./reading-in-the-terminal.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Reading This Book in the Terminal</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./list-of-command-line-tools.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">List of Command-Line Tools</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#installing" id="toc-installing" class="nav-link active" data-scroll-target="#installing">Installing</a></li>
+  <li><a href="#a-first-look" id="toc-a-first-look" class="nav-link" data-scroll-target="#a-first-look">A First Look</a></li>
+  <li><a href="#getting-around" id="toc-getting-around" class="nav-link" data-scroll-target="#getting-around">Getting Around</a></li>
+  <li><a href="#searching" id="toc-searching" class="nav-link" data-scroll-target="#searching">Searching</a></li>
+  <li><a href="#links-and-footnotes" id="toc-links-and-footnotes" class="nav-link" data-scroll-target="#links-and-footnotes">Links and Footnotes</a></li>
+  <li><a href="#copying-and-running-commands" id="toc-copying-and-running-commands" class="nav-link" data-scroll-target="#copying-and-running-commands">Copying and Running Commands</a></li>
+  <li><a href="#colors" id="toc-colors" class="nav-link" data-scroll-target="#colors">Colors</a></li>
+  <li><a href="#other-books" id="toc-other-books" class="nav-link" data-scroll-target="#other-books">Other Books</a></li>
+  <li><a href="#on-the-command-line" id="toc-on-the-command-line" class="nav-link" data-scroll-target="#on-the-command-line">On the Command Line</a></li>
+  <li><a href="#a-demo" id="toc-a-demo" class="nav-link" data-scroll-target="#a-demo">A Demo</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/jeroenjanssens/data-science-at-the-command-line/edit/main/book/2.5e/reading-in-the-terminal.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/jeroenjanssens/data-science-at-the-command-line/blob/main/book/2.5e/reading-in-the-terminal.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span id="reading-in-the-terminal" class="quarto-section-identifier">Reading This Book in the Terminal</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+
+<p>You can also read this book in your terminal, right next to the command-line tools it’s about. <code>dsatcl</code> is a program with the whole book inside it: the text, the figures, and every command and its output, with the same colors as on the website. You can copy a command, or run it in a terminal next to the book, without leaving the keyboard. It works offline, it starts in an instant, and it’s already installed in the Docker image.</p>
+<section id="installing" class="level2">
+<h2 class="anchored" data-anchor-id="installing">Installing</h2>
+<p>Inside the Docker image from <a href="./chapter-2-getting-started.html">Chapter 2</a>, <code>dsatcl</code> is already installed:</p>
+<pre class="term-output" style="font-size:0.6em"><code><span class="term-prompt" data-prompt="$ "></span><span style="color:var(--term-2)">dsatcl</span> --version
+<span class="term-output">dsatcl 0.1.0 (book last updated on November 30, 2026)</span></code></pre>
+
+<p>On your own computer, the easiest way is with <a href="https://docs.astral.sh/uv/">uv</a>, which runs it without installing it first:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">uvx</span> dsatcl</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>uv tool install dsatcl</code> installs it, and so does <code>pipx install dsatcl</code>. You don’t need Python for anything else: the package only contains the program. There are also binaries for Linux, macOS, and Windows on <a href="https://github.com/jeroenjanssens/data-science-at-the-command-line/releases">GitHub</a>.</p>
+</section>
+<section id="a-first-look" class="level2">
+<h2 class="anchored" data-anchor-id="a-first-look">A First Look</h2>
+<p>Run <code>dsatcl</code> to open the book where you left off, or <code>dsatcl -c 5</code> to open Chapter 5:</p>
+<pre class="term-output" style="font-size:0.6em"><code><span class="term-prompt" data-prompt="$ "></span><span style="color:var(--term-2)">dsatcl</span> -c 5</code></pre>
+
+<div class="term-chrome term-chrome-macos">
+<div class="term-chrome-bar"><span class="term-chrome-dot term-chrome-close"></span><span class="term-chrome-dot term-chrome-minimize"></span><span class="term-chrome-dot term-chrome-maximize"></span><span class="term-chrome-title">dsatcl</span></div>
+<pre class="term-screen" style="font-size:0.6em"><code> <span style="font-weight:bold">Data Science at the Command Li…</span> <span style="opacity:0.5">│</span> <span style="background:#303030">                                                              </span>  <span style="color:var(--term-4)">┃</span>
+ Welcome                         <span style="opacity:0.5">│</span> <span style="color:var(--term-4);font-weight:bold">5  Scrubbing Data</span>                                               <span style="opacity:0.5">│</span>
+ Foreword                        <span style="opacity:0.5">│</span> <span style="color:var(--term-4)">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</span>  <span style="opacity:0.5">│</span>
+ Preface                         <span style="opacity:0.5">│</span>                                                                 <span style="opacity:0.5">│</span>
+ 1  Introduction                 <span style="opacity:0.5">│</span> Two chapters ago, in the first step of the OSEMN model for      <span style="opacity:0.5">│</span>
+ 2  Getting Started              <span style="opacity:0.5">│</span> data science, we looked at <span style="font-style:italic">obtaining</span> data from a variety of     <span style="opacity:0.5">│</span>
+ 3  Obtaining Data               <span style="opacity:0.5">│</span> sources. This chapter is all about the second step: <span style="font-style:italic">scrubbing</span>   <span style="opacity:0.5">│</span>
+ 4  Creating Command-line Tools  <span style="opacity:0.5">│</span> data. You see, it’s quite rare that you can immediately         <span style="opacity:0.5">│</span>
+<span style="color:var(--term-4);font-weight:bold">▸5  Scrubbing Data</span>               <span style="opacity:0.5">│</span> continue with <span style="font-style:italic">exploring</span> or even <span style="font-style:italic">modeling</span> the data. There’s a    <span style="opacity:0.5">│</span>
+<span style="opacity:0.5">   5.1 Overview</span>                  <span style="opacity:0.5">│</span> plethora of reasons why your data first needs some cleaning,    <span style="opacity:0.5">│</span>
+<span style="opacity:0.5">   5.2 Transformations, Transf…</span>  <span style="opacity:0.5">│</span> or scrubbing.                                                   <span style="opacity:0.5">│</span>
+<span style="opacity:0.5">   5.3 Plain Text</span>                <span style="opacity:0.5">│</span>                                                                 <span style="opacity:0.5">│</span>
+<span style="opacity:0.5">     5.3.1 Filtering Lines</span>       <span style="opacity:0.5">│</span> For starters, the data might not be in the desired format. For  <span style="opacity:0.5">│</span>
+<span style="opacity:0.5">     5.3.2 Extracting Values</span>     <span style="opacity:0.5">│</span> example, you may have obtained some JSON data from an API, but  <span style="opacity:0.5">│</span>
+<span style="opacity:0.5">     5.3.3 Replacing and Delet…</span>  <span style="opacity:0.5">│</span> you need it to be in CSV format to create a visualization.      <span style="opacity:0.5">│</span>
+<span style="opacity:0.5">   5.4 CSV</span>                       <span style="opacity:0.5">│</span> Other common formats include plain text, HTML, and XML. Most    <span style="opacity:0.5">│</span>
+<span style="opacity:0.5">     5.4.1 Bodies and Headers …</span>  <span style="opacity:0.5">│</span> command-line tools only work with one or two formats, so it’s   <span style="opacity:0.5">│</span>
+<span style="opacity:0.5">     5.4.2 Performing SQL Quer…</span>  <span style="opacity:0.5">│</span> important that you’re able to convert data from one format to   <span style="opacity:0.5">│</span>
+<span style="opacity:0.5">     5.4.3 Extracting and Reor…</span>  <span style="opacity:0.5">│</span> another.                                                        <span style="opacity:0.5">│</span>
+<span style="opacity:0.5">     5.4.4 Filtering Rows</span>        <span style="opacity:0.5">│</span>                                                                 <span style="opacity:0.5">│</span>
+<span style="opacity:0.5">     5.4.5 Merging Columns</span>       <span style="opacity:0.5">│</span> Once the data is in the desired format, there could still be    <span style="opacity:0.5">│</span>
+<span style="opacity:0.5">     5.4.6 Combining Multiple …</span>  <span style="opacity:0.5">│</span> issues like missing values, inconsistencies, weird characters,  <span style="opacity:0.5">│</span>
+<span style="opacity:0.5">   5.5 Working with XML/HTML a…</span>  <span style="opacity:0.5">│</span> or unnecessary parts. You can fix these by applying filters,    <span style="opacity:0.5">│</span>
+<span style="opacity:0.5">   5.6 Summary</span>                   <span style="opacity:0.5">│</span> replacing values, and combining multiple files. The command     <span style="opacity:0.5">│</span>
+<span style="opacity:0.5">   5.7 For Further Exploration</span>   <span style="opacity:0.5">│</span> line is especially well-suited for these kind of                <span style="opacity:0.5">│</span>
+ 6  Project Management with Ma…  <span style="opacity:0.5">│</span> transformations, because there are many specialized tools       <span style="opacity:0.5">│</span>
+ 7  Exploring Data               <span style="opacity:0.5">│</span> available, most of which can handle large amounts of data. In   <span style="opacity:0.5">│</span>
+<span style="background:#3a3a3a"> Welcome! Press ? for the keys, Space e for the outline, Ctrl-p to sea… </span><span style="background:#3a3a3a;opacity:0.5">▶ terminal  term  8/16  Top </span></code></pre>
+</div>
+
+<p>On the left is the outline: the chapters, and the sections of the chapter you’re reading. The status line at the bottom shows where you are, where commands go (<code>▶</code>), the colors, and how far you are in the chapter.</p>
+</section>
+<section id="getting-around" class="level2">
+<h2 class="anchored" data-anchor-id="getting-around">Getting Around</h2>
+<p><code>dsatcl</code> uses the keys of Vim, so if you know Vim (or <code>less</code>), you’ll feel at home:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Key</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>j</code> <code>k</code> <code>Ctrl-d</code> <code>Ctrl-u</code></td>
+<td>Down and up a line, half a screen</td>
+</tr>
+<tr class="even">
+<td><code>gg</code> <code>G</code></td>
+<td>Top and bottom</td>
+</tr>
+<tr class="odd">
+<td><code>]]</code> <code>[[</code></td>
+<td>Next and previous section</td>
+</tr>
+<tr class="even">
+<td><code>]c</code> <code>[c</code></td>
+<td>Next and previous code block</td>
+</tr>
+<tr class="odd">
+<td><code>&gt;</code> <code>&lt;</code></td>
+<td>Next and previous chapter</td>
+</tr>
+<tr class="even">
+<td><code>Space e</code></td>
+<td>Show or hide the outline</td>
+</tr>
+<tr class="odd">
+<td><code>za</code></td>
+<td>Fold a section, a callout, or long output</td>
+</tr>
+<tr class="even">
+<td><code>Ctrl-o</code></td>
+<td>Go back</td>
+</tr>
+<tr class="odd">
+<td><code>?</code></td>
+<td>All keys</td>
+</tr>
+<tr class="even">
+<td><code>q</code></td>
+<td>Quit</td>
+</tr>
+</tbody>
+</table>
+<p>The mouse works too: scroll with the wheel, and click links, sections in the outline, and figures.</p>
+</section>
+<section id="searching" class="level2">
+<h2 class="anchored" data-anchor-id="searching">Searching</h2>
+<p><code>/</code> searches the current chapter, and <code>Ctrl-p</code> searches the whole book. When you start with <code>@</code>, it searches the command-line tools, so <code>@csvsql</code> goes straight to its entry in the list of command-line tools:</p>
+<div class="term-chrome term-chrome-macos">
+<div class="term-chrome-bar"><span class="term-chrome-dot term-chrome-close"></span><span class="term-chrome-dot term-chrome-minimize"></span><span class="term-chrome-dot term-chrome-maximize"></span><span class="term-chrome-title">dsatcl</span></div>
+<pre class="term-screen" style="font-size:0.6em"><code> <span style="font-weight:bold">Data Science at the Command Li…</span> <span style="opacity:0.5">│</span> <span style="background:#303030">                                                              </span>  <span style="color:var(--term-4)">┃</span>
+ W<span style="color:var(--term-4)">╭</span><span style="color:var(--term-4);font-weight:bold"> Search the book (#headings $commands @tools !figures ^footnotes) </span><span style="color:var(--term-4)">────────────────────────────╮</span> <span style="opacity:0.5">│</span>
+ F<span style="color:var(--term-4)">│</span> <span style="color:var(--term-4);font-weight:bold">› </span>csvsql<span style="color:var(--term-4)">▏</span>                                                                         <span style="opacity:0.5">36 results </span><span style="color:var(--term-4)">│</span> <span style="opacity:0.5">│</span>
+ P<span style="color:var(--term-4)">│</span><span style="opacity:0.5">──────────────────────────────────────────────────────────────────────────────────────────────</span><span style="color:var(--term-4)">│</span> <span style="opacity:0.5">│</span>
+ 1<span style="color:var(--term-4)">│</span><span style="background:#444444;font-weight:bold"> </span><span style="color:var(--term-4);background:#444444;font-weight:bold">@</span><span style="background:#444444;font-weight:bold"> </span><span style="color:var(--term-4);background:#444444;font-weight:bold">csvsql</span><span style="background:#444444;font-weight:bold">                                                                                     </span><span style="color:var(--term-4)">│</span> <span style="opacity:0.5">│</span>
+ 2<span style="color:var(--term-4)">│</span><span style="background:#444444;font-weight:bold">   </span><span style="background:#444444;opacity:0.5">List of Command-Line Tools › csvsql</span><span style="background:#444444;font-weight:bold">                                                        </span><span style="color:var(--term-4)">│</span> <span style="opacity:0.5">│</span>
+ 3<span style="color:var(--term-4)">│</span> <span style="color:var(--term-4)">$</span> <span style="color:var(--term-4);font-weight:bold">csvsql</span> datatypes.csv                                                                       <span style="color:var(--term-4)">│</span> <span style="opacity:0.5">│</span>
+ 4<span style="color:var(--term-4)">│</span>   <span style="opacity:0.5">7  Exploring Data › 7.2.3 Feature Names and Data Types</span>                                     <span style="color:var(--term-4)">│</span> <span style="opacity:0.5">│</span>
+<span style="color:var(--term-4);font-weight:bold">▸5</span><span style="color:var(--term-4)">│</span> <span style="color:var(--term-4)">$</span> <span style="color:var(--term-4);font-weight:bold">csvsql</span> venture.csv                                                                         <span style="color:var(--term-4)">│</span> <span style="opacity:0.5">│</span>
+<span style="opacity:0.5">  </span><span style="color:var(--term-4)">│</span>   <span style="opacity:0.5">7  Exploring Data › 7.2.3 Feature Names and Data Types</span>                                     <span style="color:var(--term-4)">│</span> <span style="opacity:0.5">│</span>
+<span style="opacity:0.5">  </span><span style="color:var(--term-4)">│</span> <span style="color:var(--term-4)">$</span> <span style="color:var(--term-4);font-weight:bold">csvsql</span> --help                                                                              <span style="color:var(--term-4)">│</span> <span style="opacity:0.5">│</span>
+<span style="opacity:0.5">  </span><span style="color:var(--term-4)">│</span>   <span style="opacity:0.5">List of Command-Line Tools › csvsql</span>                                                        <span style="color:var(--term-4)">│</span> <span style="opacity:0.5">│</span>
+<span style="opacity:0.5">  </span><span style="color:var(--term-4)">│</span> <span style="color:var(--term-4)">$</span> <span style="color:var(--term-4);font-weight:bold">csvsql</span> --query "SELECT * FROM tips WHERE bill &gt; 40 AND day LIKE 'S%'" tips.csv             <span style="color:var(--term-4)">│</span> <span style="opacity:0.5">│</span>
+<span style="opacity:0.5">  </span><span style="color:var(--term-4)">│</span>   <span style="opacity:0.5">5  Scrubbing Data › 5.4.4 Filtering Rows</span>                                                   <span style="color:var(--term-4)">│</span> <span style="opacity:0.5">│</span>
+<span style="opacity:0.5">  </span><span style="color:var(--term-4)">│</span> <span style="color:var(--term-4)">$</span> <span style="color:var(--term-4);font-weight:bold">csvsql</span> --query 'SELECT i.sepal_length, i.sepal_width, i.species, m.usda_id FRO             <span style="color:var(--term-4)">│</span> <span style="opacity:0.5">│</span>
+<span style="opacity:0.5">  </span><span style="color:var(--term-4)">│</span>   <span style="opacity:0.5">5  Scrubbing Data › 5.4.6.2 Joining</span>                                                        <span style="color:var(--term-4)">│</span> <span style="opacity:0.5">│</span>
+<span style="opacity:0.5">  </span><span style="color:var(--term-4)">│</span> <span style="color:var(--term-4)">$</span> <span style="color:var(--term-4);font-weight:bold">csvsql</span> --query 'SELECT borough, SUM(count) AS count FROM stdin GROUP BY boroug             <span style="color:var(--term-4)">│</span> <span style="opacity:0.5">│</span>
+<span style="opacity:0.5">  </span><span style="color:var(--term-4)">│</span>   <span style="opacity:0.5">8  Parallel Pipelines › 8.4.4 Processing Files on Remote Machines</span>                          <span style="color:var(--term-4)">│</span> <span style="opacity:0.5">│</span>
+<span style="opacity:0.5">  </span><span style="color:var(--term-4)">│</span> <span style="color:var(--term-4)">$</span> type <span style="color:var(--term-4);font-weight:bold">csvsql</span>                                                                                <span style="color:var(--term-4)">│</span> <span style="opacity:0.5">│</span>
+<span style="opacity:0.5">  </span><span style="color:var(--term-4)">│</span>   <span style="opacity:0.5">List of Command-Line Tools › csvsql</span>                                                        <span style="color:var(--term-4)">│</span> <span style="opacity:0.5">│</span>
+<span style="opacity:0.5">  </span><span style="color:var(--term-4)">│</span> <span style="color:var(--term-4)">$</span> seq 5 | header -a val | <span style="color:var(--term-4);font-weight:bold">csvsql</span> --query "SELECT SUM(val) AS sum FROM stdin"                 <span style="color:var(--term-4)">│</span> <span style="opacity:0.5">│</span>
+<span style="opacity:0.5">  </span><span style="color:var(--term-4)">│</span>   <span style="opacity:0.5">5  Scrubbing Data › 5.4.2 Performing SQL Queries on CSV</span>                                    <span style="color:var(--term-4)">│</span> <span style="opacity:0.5">│</span>
+<span style="opacity:0.5">  </span><span style="color:var(--term-4)">│</span> <span style="color:var(--term-4)">$</span> &lt; iris.csv <span style="color:var(--term-4);font-weight:bold">csvsql</span> --query "SELECT sepal_length, petal_length, "\                           <span style="color:var(--term-4)">│</span> <span style="opacity:0.5">│</span>
+<span style="opacity:0.5">  </span><span style="color:var(--term-4)">│</span>   <span style="opacity:0.5">5  Scrubbing Data › 5.4.3 Extracting and Reordering Columns</span>                                <span style="color:var(--term-4)">│</span> <span style="opacity:0.5">│</span>
+<span style="opacity:0.5">  </span><span style="color:var(--term-4)">╰────────────────────────────────────────────────────────────</span><span style="opacity:0.5"> ↑↓ choose · Enter go · Esc close </span><span style="color:var(--term-4)">╯</span> <span style="opacity:0.5">│</span>
+ 6  Project Management with Ma…  <span style="opacity:0.5">│</span> transformations, because there are many specialized tools       <span style="opacity:0.5">│</span>
+ 7  Exploring Data               <span style="opacity:0.5">│</span> available, most of which can handle large amounts of data. In   <span style="opacity:0.5">│</span>
+<span style="background:#3a3a3a"> Welcome! Press ? for the keys, Space e for the outline, Ctrl-p to sea… </span><span style="background:#3a3a3a;opacity:0.5">▶ terminal  term  8/16  Top </span></code></pre>
+</div>
+
+<p><code>Enter</code> goes to the line, and <code>n</code> goes to the next match. On the command line, <code>dsatcl tool csvsql</code> opens that entry right away.</p>
+</section>
+<section id="links-and-footnotes" class="level2">
+<h2 class="anchored" data-anchor-id="links-and-footnotes">Links and Footnotes</h2>
+<p><code>Enter</code> follows the link on the cursor line, and <code>f</code> shows a label for every link on the screen. Cross-references open in the reader; websites open in your browser. The references in this book are footnotes, and <code>K</code> shows them where you’re reading.</p>
+</section>
+<section id="copying-and-running-commands" class="level2">
+<h2 class="anchored" data-anchor-id="copying-and-running-commands">Copying and Running Commands</h2>
+<p>This is why I made <code>dsatcl</code>. <code>yc</code> copies the commands of the code block at the cursor, without the dollar signs and without the ➊ markers, so you can paste them right away. <code>s</code> sends them to a terminal instead: to another pane when you use tmux, and otherwise to a terminal inside the reader. <code>S</code> also runs them.</p>
+
+<div class="term-chrome term-chrome-macos">
+<div class="term-chrome-bar"><span class="term-chrome-dot term-chrome-close"></span><span class="term-chrome-dot term-chrome-minimize"></span><span class="term-chrome-dot term-chrome-maximize"></span><span class="term-chrome-title">dsatcl</span></div>
+<pre class="term-screen" style="font-size:0.6em"><code> <span style="font-weight:bold">Data Science at the Command Li…</span> <span style="opacity:0.5">│</span>                                                                 <span style="color:var(--term-4)">┃</span>
+ Welcome                         <span style="opacity:0.5">│</span> This chapter starts with the following files:                   <span style="opacity:0.5">│</span>
+ Foreword                        <span style="opacity:0.5">│</span>                                                                 <span style="opacity:0.5">│</span>
+ Preface                         <span style="opacity:0.5">│</span> <span style="background:#262626">                                             </span><span style="background:#262626;opacity:0.5"> ⧉ copy  ▶ send </span><span style="background:#262626"> </span>  <span style="opacity:0.5">│</span>
+ 1  Introduction                 <span style="opacity:0.5">│</span> <span style="background:#444444"> </span><span style="background:#444444;opacity:0.5">$ </span><span style="color:var(--term-2);background:#444444">cd</span><span style="background:#444444"> </span><span style="background:#444444;text-decoration:underline">/data/ch05</span><span style="background:#444444">                                              </span>  <span style="opacity:0.5">│</span>
+ 2  Getting Started              <span style="opacity:0.5">│</span> <span style="background:#262626">                                                              </span>  <span style="opacity:0.5">│</span>
+ 3  Obtaining Data               <span style="opacity:0.5">│</span> <span style="background:#262626"> </span><span style="background:#262626;opacity:0.5">$ </span><span style="color:var(--term-2);background:#262626">l</span><span style="background:#262626">                                                          </span>  <span style="opacity:0.5">│</span>
+ 4  Creating Command-line Tools  <span style="opacity:0.5">│</span> <span style="background:#262626"> total 200K                                                   </span>  <span style="opacity:0.5">│</span>
+<span style="color:var(--term-4);font-weight:bold"> 5  Scrubbing Data</span>               <span style="opacity:0.5">│</span> <span style="background:#262626"> -rw-r--r-- 1 dst dst 164K Nov 26 11:54 alice.txt             </span>  <span style="opacity:0.5">│</span>
+<span style="color:var(--term-4)">▸  5.1 Overview</span>                  <span style="opacity:0.5">│</span> <span style="background:#262626"> -rw-r--r-- 1 dst dst 4.5K Nov 26 11:54 iris.csv              </span>  <span style="opacity:0.5">│</span>
+<span style="opacity:0.5">   5.2 Transformations, Transf…</span>  <span style="opacity:0.5">│</span> <span style="background:#262626"> -rw-r--r-- 1 dst dst  179 Nov 26 11:54 irismeta.csv          </span>  <span style="opacity:0.5">│</span>
+<span style="opacity:0.5">   5.3 Plain Text</span>                <span style="opacity:0.5">│</span> <span style="background:#262626"> -rw-r--r-- 1 dst dst  160 Nov 26 11:54 names-comma.csv       </span>  <span style="opacity:0.5">│</span>
+<span style="opacity:0.5">     5.3.1 Filtering Lines</span>       <span style="opacity:0.5">│</span> <span style="background:#262626"> -rw-r--r-- 1 dst dst  129 Nov 26 11:54 names.csv             </span>  <span style="opacity:0.5">│</span>
+<span style="opacity:0.5">     5.3.2 Extracting Values</span>     <span style="opacity:0.5">│</span> <span style="background:#262626"> -rw-r--r-- 1 dst dst 7.8K Nov 26 11:54 tips.csv              </span>  <span style="opacity:0.5">│</span>
+<span style="opacity:0.5">     5.3.3 Replacing and Delet…</span>  <span style="opacity:0.5">│</span> <span style="background:#262626"> -rw-r--r-- 1 dst dst 5.1K Nov 26 11:54 users.json            </span>  <span style="opacity:0.5">│</span>
+<span style="opacity:0.5">   5.4 CSV</span>                       <span style="opacity:0.5">│</span> <span style="background:#262626">                                                              </span>  <span style="opacity:0.5">│</span>
+<span style="opacity:0.5">     5.4.1 Bodies and Headers …</span>  <span style="opacity:0.5">│╭ /usr/bin/zsh · Ctrl-w w: type here ────────────────────────────╮</span>
+<span style="opacity:0.5">     5.4.2 Performing SQL Quer…</span>  <span style="opacity:0.5">││</span>total 200K                                                      <span style="opacity:0.5">│</span>
+<span style="opacity:0.5">     5.4.3 Extracting and Reor…</span>  <span style="opacity:0.5">││</span>-rw-r--r-- 1 dst dst 164K Dec  2 15:47 alice.txt                <span style="opacity:0.5">│</span>
+<span style="opacity:0.5">     5.4.4 Filtering Rows</span>        <span style="opacity:0.5">││</span>-rw-r--r-- 1 dst dst 4.5K Dec  2 15:47 iris.csv                 <span style="opacity:0.5">│</span>
+<span style="opacity:0.5">     5.4.5 Merging Columns</span>       <span style="opacity:0.5">││</span>-rw-r--r-- 1 dst dst  179 Dec  2 15:47 irismeta.csv             <span style="opacity:0.5">│</span>
+<span style="opacity:0.5">     5.4.6 Combining Multiple …</span>  <span style="opacity:0.5">││</span>-rw-r--r-- 1 dst dst  160 Dec  2 15:47 names-comma.csv          <span style="opacity:0.5">│</span>
+<span style="opacity:0.5">   5.5 Working with XML/HTML a…</span>  <span style="opacity:0.5">││</span>-rw-r--r-- 1 dst dst  129 Dec  2 15:47 names.csv                <span style="opacity:0.5">│</span>
+<span style="opacity:0.5">   5.6 Summary</span>                   <span style="opacity:0.5">││</span>-rw-r--r-- 1 dst dst 7.8K Dec  2 15:47 tips.csv                 <span style="opacity:0.5">│</span>
+<span style="opacity:0.5">   5.7 For Further Exploration</span>   <span style="opacity:0.5">││</span>-rw-r--r-- 1 dst dst 5.1K Dec  2 15:47 users.json               <span style="opacity:0.5">│</span>
+ 6  Project Management with Ma…  <span style="opacity:0.5">││</span><span style="font-weight:bold">$</span>                                                               <span style="opacity:0.5">│</span>
+ 7  Exploring Data               <span style="opacity:0.5">│╰────────────────────────────────────────────────────────────────╯</span>
+<span style="background:#3a3a3a"> Terminal opened (Ctrl-w w switches to it)                               </span><span style="background:#3a3a3a;opacity:0.5">▶ terminal  term  8/16  3% </span></code></pre>
+</div>
+
+<p>Inside the Docker image, the commands run right there. On your own computer, with Docker installed, <code>dsatcl</code> asks once whether to run them in the Docker image or on your computer. <code>Ctrl-w w</code> moves between the book and the terminal, and <code>Space t</code> shows or hides the terminal.</p>
+</section>
+<section id="colors" class="level2">
+<h2 class="anchored" data-anchor-id="colors">Colors</h2>
+<p>By default, <code>dsatcl</code> uses the colors of your terminal, so the book looks like everything else in it. <code>Space c</code> switches to the colors of the book, and <code>Space l</code> switches between its light and dark colors. <code>Space k</code> gives code blocks a rounded border.</p>
+<div class="term-chrome term-chrome-macos">
+<div class="term-chrome-bar"><span class="term-chrome-dot term-chrome-close"></span><span class="term-chrome-dot term-chrome-minimize"></span><span class="term-chrome-dot term-chrome-maximize"></span><span class="term-chrome-title">dsatcl</span></div>
+<pre class="term-screen" style="font-size:0.6em"><code><span style="color:#4c4f69;background:#eff1f5"> </span><span style="color:#4c4f69;background:#eff1f5;font-weight:bold">Data Science at the Command Li…</span><span style="color:#4c4f69;background:#eff1f5"> </span><span style="color:#9598a8;background:#eff1f5">│</span><span style="color:#4c4f69;background:#eff1f5">                                                                 </span><span style="color:#1e66f5;background:#eff1f5">┃</span>
+<span style="color:#4c4f69;background:#eff1f5"> Welcome                         </span><span style="color:#9598a8;background:#eff1f5">│</span><span style="color:#4c4f69;background:#eff1f5"> This chapter starts with the following files:                   </span><span style="color:#9598a8;background:#eff1f5">│</span>
+<span style="color:#4c4f69;background:#eff1f5"> Foreword                        </span><span style="color:#9598a8;background:#eff1f5">│</span><span style="color:#4c4f69;background:#eff1f5">                                                                 </span><span style="color:#9598a8;background:#eff1f5">│</span>
+<span style="color:#4c4f69;background:#eff1f5"> Preface                         </span><span style="color:#9598a8;background:#eff1f5">│</span><span style="color:#4c4f69;background:#eff1f5"> </span><span style="color:#4c4f69;background:#e5e7ed">                                             </span><span style="color:#9598a8;background:#e5e7ed"> ⧉ copy  ▶ send </span><span style="color:#4c4f69;background:#e5e7ed"> </span><span style="color:#4c4f69;background:#eff1f5">  </span><span style="color:#9598a8;background:#eff1f5">│</span>
+<span style="color:#4c4f69;background:#eff1f5"> 1  Introduction                 </span><span style="color:#9598a8;background:#eff1f5">│</span><span style="color:#4c4f69;background:#eff1f5"> </span><span style="color:#4c4f69;background:#d5d7df"> </span><span style="color:#9598a8;background:#d5d7df">$ </span><span style="color:#40a02b;background:#d5d7df">cd</span><span style="color:#4c4f69;background:#d5d7df"> </span><span style="color:#4c4f69;background:#d5d7df;text-decoration:underline">/data/ch05</span><span style="color:#4c4f69;background:#d5d7df">                                              </span><span style="color:#4c4f69;background:#eff1f5">  </span><span style="color:#9598a8;background:#eff1f5">│</span>
+<span style="color:#4c4f69;background:#eff1f5"> 2  Getting Started              </span><span style="color:#9598a8;background:#eff1f5">│</span><span style="color:#4c4f69;background:#eff1f5"> </span><span style="color:#4c4f69;background:#e5e7ed">                                                              </span><span style="color:#4c4f69;background:#eff1f5">  </span><span style="color:#9598a8;background:#eff1f5">│</span>
+<span style="color:#4c4f69;background:#eff1f5"> 3  Obtaining Data               </span><span style="color:#9598a8;background:#eff1f5">│</span><span style="color:#4c4f69;background:#eff1f5"> </span><span style="color:#4c4f69;background:#e5e7ed"> </span><span style="color:#9598a8;background:#e5e7ed">$ </span><span style="color:#40a02b;background:#e5e7ed">l</span><span style="color:#4c4f69;background:#e5e7ed">                                                          </span><span style="color:#4c4f69;background:#eff1f5">  </span><span style="color:#9598a8;background:#eff1f5">│</span>
+<span style="color:#4c4f69;background:#eff1f5"> 4  Creating Command-line Tools  </span><span style="color:#9598a8;background:#eff1f5">│</span><span style="color:#4c4f69;background:#eff1f5"> </span><span style="color:#4c4f69;background:#e5e7ed"> total 200K                                                   </span><span style="color:#4c4f69;background:#eff1f5">  </span><span style="color:#9598a8;background:#eff1f5">│</span>
+<span style="color:#1e66f5;background:#eff1f5;font-weight:bold"> 5  Scrubbing Data</span><span style="color:#4c4f69;background:#eff1f5">               </span><span style="color:#9598a8;background:#eff1f5">│</span><span style="color:#4c4f69;background:#eff1f5"> </span><span style="color:#4c4f69;background:#e5e7ed"> -rw-r--r-- 1 dst dst 164K Nov 26 11:54 alice.txt             </span><span style="color:#4c4f69;background:#eff1f5">  </span><span style="color:#9598a8;background:#eff1f5">│</span>
+<span style="color:#1e66f5;background:#eff1f5">▸  5.1 Overview</span><span style="color:#4c4f69;background:#eff1f5">                  </span><span style="color:#9598a8;background:#eff1f5">│</span><span style="color:#4c4f69;background:#eff1f5"> </span><span style="color:#4c4f69;background:#e5e7ed"> -rw-r--r-- 1 dst dst 4.5K Nov 26 11:54 iris.csv              </span><span style="color:#4c4f69;background:#eff1f5">  </span><span style="color:#9598a8;background:#eff1f5">│</span>
+<span style="color:#9598a8;background:#eff1f5">   5.2 Transformations, Transf…</span><span style="color:#4c4f69;background:#eff1f5">  </span><span style="color:#9598a8;background:#eff1f5">│</span><span style="color:#4c4f69;background:#eff1f5"> </span><span style="color:#4c4f69;background:#e5e7ed"> -rw-r--r-- 1 dst dst  179 Nov 26 11:54 irismeta.csv          </span><span style="color:#4c4f69;background:#eff1f5">  </span><span style="color:#9598a8;background:#eff1f5">│</span>
+<span style="color:#9598a8;background:#eff1f5">   5.3 Plain Text</span><span style="color:#4c4f69;background:#eff1f5">                </span><span style="color:#9598a8;background:#eff1f5">│</span><span style="color:#4c4f69;background:#eff1f5"> </span><span style="color:#4c4f69;background:#e5e7ed"> -rw-r--r-- 1 dst dst  160 Nov 26 11:54 names-comma.csv       </span><span style="color:#4c4f69;background:#eff1f5">  </span><span style="color:#9598a8;background:#eff1f5">│</span>
+<span style="color:#9598a8;background:#eff1f5">     5.3.1 Filtering Lines</span><span style="color:#4c4f69;background:#eff1f5">       </span><span style="color:#9598a8;background:#eff1f5">│</span><span style="color:#4c4f69;background:#eff1f5"> </span><span style="color:#4c4f69;background:#e5e7ed"> -rw-r--r-- 1 dst dst  129 Nov 26 11:54 names.csv             </span><span style="color:#4c4f69;background:#eff1f5">  </span><span style="color:#9598a8;background:#eff1f5">│</span>
+<span style="color:#9598a8;background:#eff1f5">     5.3.2 Extracting Values</span><span style="color:#4c4f69;background:#eff1f5">     </span><span style="color:#9598a8;background:#eff1f5">│</span><span style="color:#4c4f69;background:#eff1f5"> </span><span style="color:#4c4f69;background:#e5e7ed"> -rw-r--r-- 1 dst dst 7.8K Nov 26 11:54 tips.csv              </span><span style="color:#4c4f69;background:#eff1f5">  </span><span style="color:#9598a8;background:#eff1f5">│</span>
+<span style="color:#9598a8;background:#eff1f5">     5.3.3 Replacing and Delet…</span><span style="color:#4c4f69;background:#eff1f5">  </span><span style="color:#9598a8;background:#eff1f5">│</span><span style="color:#4c4f69;background:#eff1f5"> </span><span style="color:#4c4f69;background:#e5e7ed"> -rw-r--r-- 1 dst dst 5.1K Nov 26 11:54 users.json            </span><span style="color:#4c4f69;background:#eff1f5">  </span><span style="color:#9598a8;background:#eff1f5">│</span>
+<span style="color:#9598a8;background:#eff1f5">   5.4 CSV</span><span style="color:#4c4f69;background:#eff1f5">                       </span><span style="color:#9598a8;background:#eff1f5">│</span><span style="color:#4c4f69;background:#eff1f5"> </span><span style="color:#4c4f69;background:#e5e7ed">                                                              </span><span style="color:#4c4f69;background:#eff1f5">  </span><span style="color:#9598a8;background:#eff1f5">│</span>
+<span style="color:#9598a8;background:#eff1f5">     5.4.1 Bodies and Headers …</span><span style="color:#4c4f69;background:#eff1f5">  </span><span style="color:#9598a8;background:#eff1f5">│╭ /usr/bin/zsh · Ctrl-w w: type here ────────────────────────────╮</span>
+<span style="color:#9598a8;background:#eff1f5">     5.4.2 Performing SQL Quer…</span><span style="color:#4c4f69;background:#eff1f5">  </span><span style="color:#9598a8;background:#eff1f5">││</span><span style="color:#4c4f69;background:#eff1f5">total 200K                                                      </span><span style="color:#9598a8;background:#eff1f5">│</span>
+<span style="color:#9598a8;background:#eff1f5">     5.4.3 Extracting and Reor…</span><span style="color:#4c4f69;background:#eff1f5">  </span><span style="color:#9598a8;background:#eff1f5">││</span><span style="color:#4c4f69;background:#eff1f5">-rw-r--r-- 1 dst dst 164K Dec  2 15:47 alice.txt                </span><span style="color:#9598a8;background:#eff1f5">│</span>
+<span style="color:#9598a8;background:#eff1f5">     5.4.4 Filtering Rows</span><span style="color:#4c4f69;background:#eff1f5">        </span><span style="color:#9598a8;background:#eff1f5">││</span><span style="color:#4c4f69;background:#eff1f5">-rw-r--r-- 1 dst dst 4.5K Dec  2 15:47 iris.csv                 </span><span style="color:#9598a8;background:#eff1f5">│</span>
+<span style="color:#9598a8;background:#eff1f5">     5.4.5 Merging Columns</span><span style="color:#4c4f69;background:#eff1f5">       </span><span style="color:#9598a8;background:#eff1f5">││</span><span style="color:#4c4f69;background:#eff1f5">-rw-r--r-- 1 dst dst  179 Dec  2 15:47 irismeta.csv             </span><span style="color:#9598a8;background:#eff1f5">│</span>
+<span style="color:#9598a8;background:#eff1f5">     5.4.6 Combining Multiple …</span><span style="color:#4c4f69;background:#eff1f5">  </span><span style="color:#9598a8;background:#eff1f5">││</span><span style="color:#4c4f69;background:#eff1f5">-rw-r--r-- 1 dst dst  160 Dec  2 15:47 names-comma.csv          </span><span style="color:#9598a8;background:#eff1f5">│</span>
+<span style="color:#9598a8;background:#eff1f5">   5.5 Working with XML/HTML a…</span><span style="color:#4c4f69;background:#eff1f5">  </span><span style="color:#9598a8;background:#eff1f5">││</span><span style="color:#4c4f69;background:#eff1f5">-rw-r--r-- 1 dst dst  129 Dec  2 15:47 names.csv                </span><span style="color:#9598a8;background:#eff1f5">│</span>
+<span style="color:#9598a8;background:#eff1f5">   5.6 Summary</span><span style="color:#4c4f69;background:#eff1f5">                   </span><span style="color:#9598a8;background:#eff1f5">││</span><span style="color:#4c4f69;background:#eff1f5">-rw-r--r-- 1 dst dst 7.8K Dec  2 15:47 tips.csv                 </span><span style="color:#9598a8;background:#eff1f5">│</span>
+<span style="color:#9598a8;background:#eff1f5">   5.7 For Further Exploration</span><span style="color:#4c4f69;background:#eff1f5">   </span><span style="color:#9598a8;background:#eff1f5">││</span><span style="color:#4c4f69;background:#eff1f5">-rw-r--r-- 1 dst dst 5.1K Dec  2 15:47 users.json               </span><span style="color:#9598a8;background:#eff1f5">│</span>
+<span style="color:#4c4f69;background:#eff1f5"> 6  Project Management with Ma…  </span><span style="color:#9598a8;background:#eff1f5">││</span><span style="color:#4c4f69;background:#eff1f5;font-weight:bold">$</span><span style="color:#4c4f69;background:#eff1f5">                                                               </span><span style="color:#9598a8;background:#eff1f5">│</span>
+<span style="color:#4c4f69;background:#eff1f5"> 7  Exploring Data               </span><span style="color:#9598a8;background:#eff1f5">│╰────────────────────────────────────────────────────────────────╯</span>
+<span style="color:#4c4f69;background:#d8dae1"> The book's light colors (Space c: your terminal's colors)         </span><span style="color:#9598a8;background:#d8dae1">▶ terminal  book·light  8/16  3% </span></code></pre>
+</div>
+
+<p>Figures appear as images in terminals that support it, such as Kitty, Ghostty, WezTerm, and iTerm2. In other terminals, they’re drawn with colored blocks.</p>
+</section>
+<section id="other-books" class="level2">
+<h2 class="anchored" data-anchor-id="other-books">Other Books</h2>
+<p><code>dsatcl</code> is <a href="https://tomes.jeroenjanssens.com">tomes</a> with this book built in, and tomes reads any book made with Quarto. <code>Space o</code> lists free books, such as <em>R for Data Science</em> and <em>Python for Data Analysis</em>.</p>
+
+</section>
+<section id="on-the-command-line" class="level2">
+<h2 class="anchored" data-anchor-id="on-the-command-line">On the Command Line</h2>
+<p><code>dsatcl</code> can also print parts of the book, which you can then combine with other command-line tools:</p>
+<pre class="term-output" style="font-size:0.6em"><code><span class="term-prompt" data-prompt="$ "></span><span style="color:var(--term-2)">dsatcl</span> toc | <span style="color:var(--term-2)">head</span> -n 12
+<span class="term-output">     Welcome</span>
+<span class="term-output">       Description</span>
+<span class="term-output">       Praise</span>
+<span class="term-output">       Dedication</span>
+<span class="term-output">       About the Author</span>
+<span class="term-output">       Colophon</span>
+<span class="term-output">     Foreword</span>
+<span class="term-output">     Preface</span>
+<span class="term-output">       What to Expect from This Book</span>
+<span class="term-output">       Changes for the Second Edition</span>
+<span class="term-output">       How to Read This Book</span>
+<span class="term-output">       Who This Book Is For</span>
+<span class="term-output"></span>
+<span class="term-prompt" data-prompt="$ "></span><span style="color:var(--term-2)">dsatcl</span> search <span style="color:var(--term-3)">"word frequency"</span> -n 3
+<span class="term-output">No matches for "word frequency"</span>
+<span class="term-output"></span>
+<span class="term-prompt" data-prompt="$ "></span><span style="color:var(--term-2)">dsatcl</span> commands 5 | <span style="color:var(--term-2)">head</span> -n 8
+<span class="term-output"># 5  Scrubbing Data</span>
+<span class="term-output"></span>
+<span class="term-output"># 5.1 Overview</span>
+<span class="term-output">cd /data/ch05</span>
+<span class="term-output">l</span>
+<span class="term-output"></span>
+<span class="term-output"># 5.2 Transformations, Transformations Everywhere</span>
+<span class="term-output">seq 100 |</span></code></pre>
+
+<p><code>dsatcl cat 5 | less -R</code> lets you read a chapter with <code>less</code>.</p>
+</section>
+<section id="a-demo" class="level2">
+<h2 class="anchored" data-anchor-id="a-demo">A Demo</h2>
+<div class="term-player-container">
+  <div id="term-player-1"></div>
+</div>
+<script>
+AsciinemaPlayer.create("dsatcl-demo.cast", document.getElementById("term-player-1"));
+</script>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/dsatcl\.jeroenjanssens\.com");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="./chapter-11-conclusion.html" class="pagination-link" aria-label="Conclusion">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Conclusion</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./list-of-command-line-tools.html" class="pagination-link" aria-label="List of Command-Line Tools">
+        <span class="nav-page-text">List of Command-Line Tools</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Rendered with <a href="https://quarto.org">Quarto</a> and <a href="https://quarto-term.jeroenjanssens.com">quarto-term</a>. Last updated on December 2, 2026.</p>
+<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/jeroenjanssens/data-science-at-the-command-line/edit/main/book/2.5e/reading-in-the-terminal.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/jeroenjanssens/data-science-at-the-command-line/blob/main/book/2.5e/reading-in-the-terminal.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+<script>
+(function() {
+  function addCopyButtons() {
+    var pres = document.querySelectorAll('pre.term-output, pre.term-screen, pre.term-source');
+    pres.forEach(function(pre) {
+      var wrap = document.createElement('div');
+      wrap.className = 'term-container';
+      pre.parentNode.insertBefore(wrap, pre);
+      wrap.appendChild(pre);
+      var btn = document.createElement('button');
+      btn.className = 'term-copy-btn';
+      btn.setAttribute('aria-label', 'Copy commands to clipboard');
+      btn.setAttribute('title', 'Copy commands to clipboard');
+      var clipIcon = '<svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1v-1z"/><path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3z"/></svg>';
+      var checkIcon = '<svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"/></svg>';
+      btn.innerHTML = clipIcon;
+      btn.addEventListener('click', function() {
+        var code = pre.querySelector('code');
+        var source = code || pre;
+        var clone = source.cloneNode(true);
+        clone.querySelectorAll('.term-output').forEach(function(el) { el.remove(); });
+        var text = clone.innerText.replace(/\n{2,}/g, '\n').trim();
+        navigator.clipboard.writeText(text).then(function() {
+          btn.innerHTML = checkIcon;
+          btn.setAttribute('title', 'Copied!');
+          setTimeout(function() {
+            btn.innerHTML = clipIcon;
+            btn.setAttribute('title', 'Copy commands to clipboard');
+          }, 1500);
+        });
+      });
+      wrap.appendChild(btn);
+    });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', addCopyButtons);
+  } else {
+    addCopyButtons();
+  }
+})();
+</script>
+
+
+
+
+</body></html>

@@ -10,7 +10,7 @@
   </url>
   <url>
     <loc>https://dsatcl.jeroenjanssens.com/preface.html</loc>
-    <lastmod>2026-11-26T12:10:18.233Z</lastmod>
+    <lastmod>2026-12-02T13:47:39.180Z</lastmod>
   </url>
   <url>
     <loc>https://dsatcl.jeroenjanssens.com/chapter-1-introduction.html</loc>
@@ -18,7 +18,7 @@
   </url>
   <url>
     <loc>https://dsatcl.jeroenjanssens.com/chapter-2-getting-started.html</loc>
-    <lastmod>2026-11-26T15:35:49.431Z</lastmod>
+    <lastmod>2026-12-02T13:47:39.181Z</lastmod>
   </url>
   <url>
     <loc>https://dsatcl.jeroenjanssens.com/chapter-3-obtaining-data.html</loc>
@@ -55,6 +55,10 @@
   <url>
     <loc>https://dsatcl.jeroenjanssens.com/chapter-11-conclusion.html</loc>
     <lastmod>2026-11-26T12:10:18.084Z</lastmod>
+  </url>
+  <url>
+    <loc>https://dsatcl.jeroenjanssens.com/reading-in-the-terminal.html</loc>
+    <lastmod>2026-12-02T15:47:10.786Z</lastmod>
   </url>
   <url>
     <loc>https://dsatcl.jeroenjanssens.com/list-of-command-line-tools.html</loc>

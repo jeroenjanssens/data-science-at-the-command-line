@@ -460,6 +460,12 @@ body.quarto-dark {
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./reading-in-the-terminal.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Reading This Book in the Terminal</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./list-of-command-line-tools.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">List of Command-Line Tools</span></a>
   </div>
@@ -548,13 +554,13 @@ body.quarto-dark {
 <span class="term-output"></span>
 <span class="term-prompt" data-prompt="$ "></span><span style="color:var(--term-2)">l</span>
 <span class="term-output">total 200K</span>
-<span class="term-output">-rw-r--r-- 1 dst dst 164K Nov 26 11:54 alice.txt</span>
-<span class="term-output">-rw-r--r-- 1 dst dst 4.5K Nov 26 11:54 iris.csv</span>
-<span class="term-output">-rw-r--r-- 1 dst dst  179 Nov 26 11:54 irismeta.csv</span>
-<span class="term-output">-rw-r--r-- 1 dst dst  160 Nov 26 11:54 names-comma.csv</span>
-<span class="term-output">-rw-r--r-- 1 dst dst  129 Nov 26 11:54 names.csv</span>
-<span class="term-output">-rw-r--r-- 1 dst dst 7.8K Nov 26 11:54 tips.csv</span>
-<span class="term-output">-rw-r--r-- 1 dst dst 5.1K Nov 26 11:54 users.json</span></code></pre>
+<span class="term-output">-rw-r--r-- 1 dst dst 164K Dec  2 15:41 alice.txt</span>
+<span class="term-output">-rw-r--r-- 1 dst dst 4.5K Dec  2 15:41 iris.csv</span>
+<span class="term-output">-rw-r--r-- 1 dst dst  179 Dec  2 15:41 irismeta.csv</span>
+<span class="term-output">-rw-r--r-- 1 dst dst  160 Dec  2 15:41 names-comma.csv</span>
+<span class="term-output">-rw-r--r-- 1 dst dst  129 Dec  2 15:41 names.csv</span>
+<span class="term-output">-rw-r--r-- 1 dst dst 7.8K Dec  2 15:41 tips.csv</span>
+<span class="term-output">-rw-r--r-- 1 dst dst 5.1K Dec  2 15:41 users.json</span></code></pre>
 
 <p>The instructions to get these files are in <a href="./chapter-2-getting-started.html">Chapter 2</a>. Any other files are either downloaded or generated using command-line tools.</p>
 <p>Before I dive into the actual transformations, I’d like to demonstrate their ubiquity when working at the command line.</p>
@@ -843,23 +849,26 @@ Note
 <p>When you’re in the process of formulating your data pipeline and you have a lot of data, then debugging your pipeline can be cumbersome. In that case, generating a smaller sample from the data might be useful. This is where <code>sample</code><span class="citation" data-cites="sample"><a href="#fn13" class="footnote-ref" id="fnref13" role="doc-noteref"><sup>13</sup></a></span> comes in handy. The main purpose of <code>sample</code> is to get a subset of the data by outputting only a certain percentage of the input on a line-by-line basis.</p>
 
 <pre class="term-output" style="font-size:0.83em"><code><span class="term-prompt" data-prompt="$ "></span><span style="color:var(--term-2)">seq</span> -f <span style="color:var(--term-3)">"Line %g"</span> 1000 | <span style="color:var(--term-2)">sample</span> -r 1%
-<span class="term-output">Line 14</span>
-<span class="term-output">Line 32</span>
-<span class="term-output">Line 205</span>
-<span class="term-output">Line 578</span>
-<span class="term-output">Line 794</span>
-<span class="term-output">Line 862</span>
-<span class="term-output">Line 981</span></code></pre>
+<span class="term-output">Line 86</span>
+<span class="term-output">Line 125</span>
+<span class="term-output">Line 135</span>
+<span class="term-output">Line 148</span>
+<span class="term-output">Line 212</span>
+<span class="term-output">Line 550</span>
+<span class="term-output">Line 672</span>
+<span class="term-output">Line 708</span>
+<span class="term-output">Line 722</span>
+<span class="term-output">Line 913</span></code></pre>
 
 <p>Here, every input line has a one percent chance of being printed. This percentage can also be specified as a fraction (namely <code>1/100</code>) or as a probability (namely <code>0.01</code>).</p>
 <p><code>sample</code> has two other purposes, which can be useful when you’re debugging your pipeline. First, it’s possible to add some delay to the output. This comes in handy when the input is a constant stream (for example, the Wikipedia stream we saw in <a href="./chapter-3-obtaining-data.html">Chapter 3</a>), and the data comes in too fast to see what’s going on. Secondly, you can put a timer on <code>sample</code>, so that you don’t have to kill the ongoing process manually. For example, to add a 1 second delay between each line being printed and to only run for 5 seconds, you would type:</p>
 <pre class="term-output" style="font-size:0.83em"><code><span class="term-prompt" data-prompt="$ "></span><span style="color:var(--term-2)">seq</span> -f <span style="color:var(--term-3)">"Line %g"</span> 1000 | <span style="color:var(--term-2)">sample</span> -r 1% -d 1000 -s 5 | <span style="color:var(--term-2)">ts</span> <span class="term-callout">➊</span>
-<span class="term-output">Nov 26 11:54:23 Line 357</span>
-<span class="term-output">Nov 26 11:54:24 Line 361</span>
-<span class="term-output">Nov 26 11:54:25 Line 443</span>
-<span class="term-output">Nov 26 11:54:26 Line 474</span>
-<span class="term-output">Nov 26 11:54:27 Line 610</span>
-<span class="term-output">Nov 26 11:54:28 Line 724</span></code></pre>
+<span class="term-output">Dec 02 15:41:30 Line 112</span>
+<span class="term-output">Dec 02 15:41:31 Line 357</span>
+<span class="term-output">Dec 02 15:41:32 Line 409</span>
+<span class="term-output">Dec 02 15:41:33 Line 628</span>
+<span class="term-output">Dec 02 15:41:34 Line 779</span>
+<span class="term-output">Dec 02 15:41:36 Line 951</span></code></pre>
 
 <div class="term-callout-list term-callouts-47c21b52">
 <ol type="1">
@@ -2189,7 +2198,7 @@ Note
       &nbsp;
     </div>   
     <div class="nav-footer-center">
-<p>Rendered with <a href="https://quarto.org">Quarto</a> and <a href="https://quarto-term.jeroenjanssens.com">quarto-term</a>. Last updated on November 30, 2026.</p>
+<p>Rendered with <a href="https://quarto.org">Quarto</a> and <a href="https://quarto-term.jeroenjanssens.com">quarto-term</a>. Last updated on December 2, 2026.</p>
 <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/jeroenjanssens/data-science-at-the-command-line/edit/main/book/2.5e/chapter-5-scrubbing-data.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/jeroenjanssens/data-science-at-the-command-line/blob/main/book/2.5e/chapter-5-scrubbing-data.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></div>
     <div class="nav-footer-right">
       &nbsp;

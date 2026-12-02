@@ -460,6 +460,12 @@ body.quarto-dark {
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./reading-in-the-terminal.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Reading This Book in the Terminal</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./list-of-command-line-tools.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">List of Command-Line Tools</span></a>
   </div>
@@ -585,6 +591,19 @@ Note
 <span class="term-output">                ||----w |</span>
 <span class="term-output">                ||     ||</span></code></pre>
 
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Tip
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The Docker image also contains <code>dsatcl</code>, which lets you read this book in the terminal, right next to the tools. You can copy the commands from the book, or run them, without leaving the keyboard. See <a href="./reading-in-the-terminal.html">Reading This Book in the Terminal</a>.</p>
+</div>
+</div>
 <p>If you want to get data in and out of the container, you can add a volume, which means that a local directory gets mapped to a directory inside the container. I recommend that you first create a new directory, navigate to this new directory, and then run the following when you’re on macOS or Linux:</p>
 <pre class="term-output" style="font-size:0.83em"><code><span class="term-prompt" data-prompt="$ "></span><span style="color:var(--term-2)">docker</span> run --rm -it -v <span style="color:var(--term-3)">"</span><span style="color:var(--term-5)">$(</span><span style="color:var(--term-2)">pwd</span><span style="color:var(--term-5)">)</span><span style="color:var(--term-3)">"</span>:/data datasciencetoolbox/dsatcl2e</code></pre>
 
@@ -770,15 +789,15 @@ Figure&nbsp;2.1: I use the term command-line tool as an umbrella term
 <span class="term-output"></span>
 <span class="term-prompt" data-prompt="$ "></span><span style="color:var(--term-2)">l</span>
 <span class="term-output">total 36K</span>
-<span class="term-output">drwxr-xr-x 2 dst dst 4.0K Nov 26 11:50 <span style="color:var(--term-4);font-weight:bold">ch02</span>/</span>
-<span class="term-output">drwxr-xr-x 2 dst dst 4.0K Nov 26 11:50 <span style="color:var(--term-4);font-weight:bold">ch03</span>/</span>
-<span class="term-output">drwxr-xr-x 2 dst dst 4.0K Nov 26 11:50 <span style="color:var(--term-4);font-weight:bold">ch04</span>/</span>
-<span class="term-output">drwxr-xr-x 2 dst dst 4.0K Nov 26 11:50 <span style="color:var(--term-4);font-weight:bold">ch05</span>/</span>
-<span class="term-output">drwxr-xr-x 2 dst dst 4.0K Nov 26 11:50 <span style="color:var(--term-4);font-weight:bold">ch06</span>/</span>
-<span class="term-output">drwxr-xr-x 2 dst dst 4.0K Nov 26 11:50 <span style="color:var(--term-4);font-weight:bold">ch07</span>/</span>
-<span class="term-output">drwxr-xr-x 2 dst dst 4.0K Nov 26 11:50 <span style="color:var(--term-4);font-weight:bold">ch08</span>/</span>
-<span class="term-output">drwxr-xr-x 2 dst dst 4.0K Nov 26 11:50 <span style="color:var(--term-4);font-weight:bold">ch09</span>/</span>
-<span class="term-output">drwxr-xr-x 2 dst dst 4.0K Nov 26 11:50 <span style="color:var(--term-4);font-weight:bold">ch10</span>/</span>
+<span class="term-output">drwxr-xr-x 2 dst dst 4.0K Dec  2 15:40 <span style="color:var(--term-4);font-weight:bold">ch02</span>/</span>
+<span class="term-output">drwxr-xr-x 2 dst dst 4.0K Dec  2 15:40 <span style="color:var(--term-4);font-weight:bold">ch03</span>/</span>
+<span class="term-output">drwxr-xr-x 2 dst dst 4.0K Dec  2 15:40 <span style="color:var(--term-4);font-weight:bold">ch04</span>/</span>
+<span class="term-output">drwxr-xr-x 2 dst dst 4.0K Dec  2 15:40 <span style="color:var(--term-4);font-weight:bold">ch05</span>/</span>
+<span class="term-output">drwxr-xr-x 2 dst dst 4.0K Dec  2 15:40 <span style="color:var(--term-4);font-weight:bold">ch06</span>/</span>
+<span class="term-output">drwxr-xr-x 2 dst dst 4.0K Dec  2 15:40 <span style="color:var(--term-4);font-weight:bold">ch07</span>/</span>
+<span class="term-output">drwxr-xr-x 2 dst dst 4.0K Dec  2 15:40 <span style="color:var(--term-4);font-weight:bold">ch08</span>/</span>
+<span class="term-output">drwxr-xr-x 2 dst dst 4.0K Dec  2 15:40 <span style="color:var(--term-4);font-weight:bold">ch09</span>/</span>
+<span class="term-output">drwxr-xr-x 2 dst dst 4.0K Dec  2 15:40 <span style="color:var(--term-4);font-weight:bold">ch10</span>/</span>
 <span class="term-output"></span>
 <span class="term-prompt" data-prompt="$ "></span><span style="color:var(--term-2)">cd</span> <span style="text-decoration:underline">ch02</span></code></pre>
 
@@ -864,7 +883,7 @@ Figure&nbsp;2.3: The output from a tool can be piped to another tool
 <span class="term-output">s.txt</span>
 <span class="term-output">  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current</span>
 <span class="term-output">                                 Dload  Upload  Total   Spent   Left   Speed</span>
-<span class="term-output">100 170.2k 100 170.2k   0      0  3.58M      0                              0</span>
+<span class="term-output">100 170.2k 100 170.2k   0      0 169.2M      0                              0</span>
 <span class="term-output"></span>
 <span class="term-prompt" data-prompt="$ "></span><span style="color:var(--term-2)">cat</span> <span style="text-decoration:underline">chapters.txt</span>
 <span class="term-output"> CHAPTER I.     Down the Rabbit-Hole</span>
@@ -993,11 +1012,11 @@ Figure&nbsp;2.7: Unless you use <code>sponge</code>, you cannot read from and wr
 <span class="term-output">───────┬────────────────────────────────────────────────────────────────────────</span>
 <span class="term-output">       │ File: <span style="font-weight:bold">dates-nl.txt</span></span>
 <span class="term-output">───────┼────────────────────────────────────────────────────────────────────────</span>
-<span class="term-output">   1   │      1  2026-11-27</span>
-<span class="term-output">   2   │      2  2026-11-28</span>
-<span class="term-output">   3   │      3  2026-11-29</span>
-<span class="term-output">   4   │      4  2026-11-30</span>
-<span class="term-output">   5   │      5  2026-12-01</span>
+<span class="term-output">   1   │      1  2026-12-03</span>
+<span class="term-output">   2   │      2  2026-12-04</span>
+<span class="term-output">   3   │      3  2026-12-05</span>
+<span class="term-output">   4   │      4  2026-12-06</span>
+<span class="term-output">   5   │      5  2026-12-07</span>
 <span class="term-output">───────┴────────────────────────────────────────────────────────────────────────</span>
 <span class="term-output"></span>
 <span class="term-prompt" data-prompt="$ "></span><span style="color:var(--term-2)">dseq</span> 5 <span style="color:var(--term-3)">&gt;</span> <span style="text-decoration:underline">dates.txt</span>
@@ -1008,11 +1027,11 @@ Figure&nbsp;2.7: Unless you use <code>sponge</code>, you cannot read from and wr
 <span class="term-output">───────┬────────────────────────────────────────────────────────────────────────</span>
 <span class="term-output">       │ File: <span style="font-weight:bold">dates.txt</span></span>
 <span class="term-output">───────┼────────────────────────────────────────────────────────────────────────</span>
-<span class="term-output">   1   │      1  2026-11-27</span>
-<span class="term-output">   2   │      2  2026-11-28</span>
-<span class="term-output">   3   │      3  2026-11-29</span>
-<span class="term-output">   4   │      4  2026-11-30</span>
-<span class="term-output">   5   │      5  2026-12-01</span>
+<span class="term-output">   1   │      1  2026-12-03</span>
+<span class="term-output">   2   │      2  2026-12-04</span>
+<span class="term-output">   3   │      3  2026-12-05</span>
+<span class="term-output">   4   │      4  2026-12-06</span>
+<span class="term-output">   5   │      5  2026-12-07</span>
 <span class="term-output">───────┴────────────────────────────────────────────────────────────────────────</span></code></pre>
 
 </section>
@@ -1028,10 +1047,10 @@ Figure&nbsp;2.7: Unless you use <code>sponge</code>, you cannot read from and wr
 <span class="term-output"></span>
 <span class="term-prompt" data-prompt="$ "></span><span style="color:var(--term-2)">l</span> <span style="text-decoration:underline">/data/ch10</span>
 <span class="term-output">total 176K</span>
-<span class="term-output">-rw-r--r-- 1 dst dst 1.7K Nov 26 11:50 Untitled1337.ipynb</span>
-<span class="term-output">-rw-r--r-- 1 dst dst 164K Nov 26 11:50 alice.txt</span>
-<span class="term-output">-rw-r--r-- 1 dst dst  460 Nov 26 11:50 count.R</span>
-<span class="term-output">-rwxr-xr-x 1 dst dst  408 Nov 26 11:50 <span style="color:var(--term-2);font-weight:bold">count.py</span>*</span></code></pre>
+<span class="term-output">-rw-r--r-- 1 dst dst 1.7K Dec  2 15:40 Untitled1337.ipynb</span>
+<span class="term-output">-rw-r--r-- 1 dst dst 164K Dec  2 15:40 alice.txt</span>
+<span class="term-output">-rw-r--r-- 1 dst dst  460 Dec  2 15:40 count.R</span>
+<span class="term-output">-rwxr-xr-x 1 dst dst  408 Dec  2 15:40 <span style="color:var(--term-2);font-weight:bold">count.py</span>*</span></code></pre>
 
 <p>You have already seen how we can create new files by redirecting the output with either <code>&gt;</code> or <code>&gt;&gt;</code>. If you need to move a file to a different directory you can use <code>mv</code><span class="citation" data-cites="mv"><a href="#fn18" class="footnote-ref" id="fnref18" role="doc-noteref"><sup>18</sup></a></span>:</p>
 <pre class="text"><code>$ mv hello.txt /data/ch02</code></pre>
@@ -1051,16 +1070,16 @@ $ mv hello.txt bye.txt</code></pre>
 <span class="term-output"></span>
 <span class="term-prompt" data-prompt="$ "></span><span style="color:var(--term-2)">l</span>
 <span class="term-output">total 40K</span>
-<span class="term-output">drwxr-xr-x 2 dst dst 4.0K Nov 26 11:51 <span style="color:var(--term-4);font-weight:bold">ch02</span>/</span>
-<span class="term-output">drwxr-xr-x 2 dst dst 4.0K Nov 26 11:50 <span style="color:var(--term-4);font-weight:bold">ch03</span>/</span>
-<span class="term-output">drwxr-xr-x 2 dst dst 4.0K Nov 26 11:50 <span style="color:var(--term-4);font-weight:bold">ch04</span>/</span>
-<span class="term-output">drwxr-xr-x 2 dst dst 4.0K Nov 26 11:50 <span style="color:var(--term-4);font-weight:bold">ch05</span>/</span>
-<span class="term-output">drwxr-xr-x 2 dst dst 4.0K Nov 26 11:50 <span style="color:var(--term-4);font-weight:bold">ch06</span>/</span>
-<span class="term-output">drwxr-xr-x 2 dst dst 4.0K Nov 26 11:50 <span style="color:var(--term-4);font-weight:bold">ch07</span>/</span>
-<span class="term-output">drwxr-xr-x 2 dst dst 4.0K Nov 26 11:50 <span style="color:var(--term-4);font-weight:bold">ch08</span>/</span>
-<span class="term-output">drwxr-xr-x 2 dst dst 4.0K Nov 26 11:50 <span style="color:var(--term-4);font-weight:bold">ch09</span>/</span>
-<span class="term-output">drwxr-xr-x 2 dst dst 4.0K Nov 26 11:50 <span style="color:var(--term-4);font-weight:bold">ch10</span>/</span>
-<span class="term-output">drwxr-xr-x 2 dst dst 4.0K Nov 26 11:51 <span style="color:var(--term-4);font-weight:bold">logs</span>/</span></code></pre>
+<span class="term-output">drwxr-xr-x 2 dst dst 4.0K Dec  2 15:40 <span style="color:var(--term-4);font-weight:bold">ch02</span>/</span>
+<span class="term-output">drwxr-xr-x 2 dst dst 4.0K Dec  2 15:40 <span style="color:var(--term-4);font-weight:bold">ch03</span>/</span>
+<span class="term-output">drwxr-xr-x 2 dst dst 4.0K Dec  2 15:40 <span style="color:var(--term-4);font-weight:bold">ch04</span>/</span>
+<span class="term-output">drwxr-xr-x 2 dst dst 4.0K Dec  2 15:40 <span style="color:var(--term-4);font-weight:bold">ch05</span>/</span>
+<span class="term-output">drwxr-xr-x 2 dst dst 4.0K Dec  2 15:40 <span style="color:var(--term-4);font-weight:bold">ch06</span>/</span>
+<span class="term-output">drwxr-xr-x 2 dst dst 4.0K Dec  2 15:40 <span style="color:var(--term-4);font-weight:bold">ch07</span>/</span>
+<span class="term-output">drwxr-xr-x 2 dst dst 4.0K Dec  2 15:40 <span style="color:var(--term-4);font-weight:bold">ch08</span>/</span>
+<span class="term-output">drwxr-xr-x 2 dst dst 4.0K Dec  2 15:40 <span style="color:var(--term-4);font-weight:bold">ch09</span>/</span>
+<span class="term-output">drwxr-xr-x 2 dst dst 4.0K Dec  2 15:40 <span style="color:var(--term-4);font-weight:bold">ch10</span>/</span>
+<span class="term-output">drwxr-xr-x 2 dst dst 4.0K Dec  2 15:40 <span style="color:var(--term-4);font-weight:bold">logs</span>/</span></code></pre>
 
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -1843,7 +1862,7 @@ Figure&nbsp;2.8: With <code>tee</code>, you can write intermediate output to a f
       &nbsp;
     </div>   
     <div class="nav-footer-center">
-<p>Rendered with <a href="https://quarto.org">Quarto</a> and <a href="https://quarto-term.jeroenjanssens.com">quarto-term</a>. Last updated on November 30, 2026.</p>
+<p>Rendered with <a href="https://quarto.org">Quarto</a> and <a href="https://quarto-term.jeroenjanssens.com">quarto-term</a>. Last updated on December 2, 2026.</p>
 <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/jeroenjanssens/data-science-at-the-command-line/edit/main/book/2.5e/chapter-2-getting-started.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/jeroenjanssens/data-science-at-the-command-line/blob/main/book/2.5e/chapter-2-getting-started.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></div>
     <div class="nav-footer-right">
       &nbsp;

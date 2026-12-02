@@ -460,6 +460,12 @@ body.quarto-dark {
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./reading-in-the-terminal.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Reading This Book in the Terminal</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./list-of-command-line-tools.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">List of Command-Line Tools</span></a>
   </div>
@@ -555,10 +561,10 @@ body.quarto-dark {
 <span class="term-output"></span>
 <span class="term-prompt" data-prompt="$ "></span><span style="color:var(--term-2)">l</span>
 <span class="term-output">total 20K</span>
-<span class="term-output">-rw-r--r-- 1 dst dst  126 Nov 26 11:57 emails.txt</span>
-<span class="term-output">-rw-r--r-- 1 dst dst   61 Nov 26 11:57 movies.txt</span>
-<span class="term-output">-rwxr-xr-x 1 dst dst  125 Nov 26 11:57 <span style="color:var(--term-2);font-weight:bold">slow.sh</span>*</span>
-<span class="term-output">-rw-r--r-- 1 dst dst 5.1K Nov 26 11:57 users.json</span></code></pre>
+<span class="term-output">-rw-r--r-- 1 dst dst  126 Dec  2 15:43 emails.txt</span>
+<span class="term-output">-rw-r--r-- 1 dst dst   61 Dec  2 15:43 movies.txt</span>
+<span class="term-output">-rwxr-xr-x 1 dst dst  125 Dec  2 15:43 <span style="color:var(--term-2);font-weight:bold">slow.sh</span>*</span>
+<span class="term-output">-rw-r--r-- 1 dst dst 5.1K Dec  2 15:43 users.json</span></code></pre>
 
 <p>The instructions to get these files are in <a href="./chapter-2-getting-started.html">Chapter 2</a>. Any other files are either downloaded or generated using command-line tools.</p>
 </section>
@@ -712,19 +718,18 @@ body.quarto-dark {
 <span class="term-output">[3] 173</span>
 <span class="term-output">[4] 174</span>
 <span class="term-output"></span>
-<span class="term-prompt" data-prompt="$ "></span>Nov 26 11:57:54Nov 26 11:57:54 Starting job A
+<span class="term-prompt" data-prompt="$ "></span>Dec 02 15:43:11Dec 02 15:43:11Dec 02 15:43:11 Starting job A
+<span class="term-output"> Starting job C</span>
 <span class="term-output"> Starting job B</span>
-<span class="term-output">Nov 26 11:57:54 Starting job C</span>
-<span class="term-output">Nov 26 11:57:55 Job B took 1 seconds</span>
+<span class="term-output">Dec 02 15:43:15 Job A took 4 seconds</span>
+<span class="term-output"></span>
+<span class="term-output">[2]    done       ./slow.sh $i</span>
+<span class="term-output"></span>
+<span class="term-prompt" data-prompt="$ "></span>Dec 02 15:43:16 Job B took 5 seconds
+<span class="term-output">Dec 02 15:43:16 Job C took 5 seconds</span>
 <span class="term-output"></span>
 <span class="term-output">[3]  - done       ./slow.sh $i</span>
-<span class="term-output"></span>
-<span class="term-prompt" data-prompt="$ "></span>Nov 26 11:57:56 Job A took 2 seconds
-<span class="term-output"></span>
-<span class="term-output">[2]  - done       ./slow.sh $i</span>
-<span class="term-output"></span>
-<span class="term-prompt" data-prompt="$ "></span>Nov 26 11:57:59 Job C took 5 seconds
-<span class="term-output"></span>
+<span class="term-prompt" data-prompt="$"></span>
 <span class="term-output">[4]  + done       ./slow.sh $i</span>
 <span class="term-prompt" data-prompt="$"></span></code></pre>
 
@@ -802,12 +807,12 @@ Figure&nbsp;8.2: GNU Parallel concurrently distributes input among processes and
 </div>
 <p>As you can see it basically acts as a for loop. Here’s another teaser, which replaces the for loop from the previous section.</p>
 <pre class="term-output" style="font-size:0.83em"><code><span class="term-prompt" data-prompt="$ "></span><span style="color:var(--term-2)">parallel</span> --jobs 2 <span style="text-decoration:underline">./slow.sh</span> ::: {A..C}
-<span class="term-output">Nov 26 11:58:02 Starting job A</span>
-<span class="term-output">Nov 26 11:58:06 Job A took 4 seconds</span>
-<span class="term-output">Nov 26 11:58:02 Starting job B</span>
-<span class="term-output">Nov 26 11:58:07 Job B took 5 seconds</span>
-<span class="term-output">Nov 26 11:58:06 Starting job C</span>
-<span class="term-output">Nov 26 11:58:08 Job C took 2 seconds</span></code></pre>
+<span class="term-output">Dec 02 15:43:18 Starting job B</span>
+<span class="term-output">Dec 02 15:43:20 Job B took 1 seconds</span>
+<span class="term-output">Dec 02 15:43:18 Starting job A</span>
+<span class="term-output">Dec 02 15:43:23 Job A took 4 seconds</span>
+<span class="term-output">Dec 02 15:43:20 Starting job C</span>
+<span class="term-output">Dec 02 15:43:25 Job C took 5 seconds</span></code></pre>
 
 <p>Here, using the <code>--jobs</code> option, I specify that <code>parallel</code> can run at most two jobs concurrently. The arguments to <code>slow.sh</code> are specified as an argument instead of via standard input.</p>
 <p>With a whopping 159 different options, <code>parallel</code> offers a lot of functionality. (Perhaps too much.) Luckily you only need to know a handful in order to be effective. The manual page is quite informative in case you need to use a less common option.</p>
@@ -1161,16 +1166,16 @@ Figure&nbsp;8.3: GNU Parallel stores output in separate files with the <code>--r
 
 <p>You now have 10 files containing compressed JSON data:</p>
 <pre class="term-output" style="font-size:0.83em"><code><span class="term-prompt" data-prompt="$ "></span><span style="color:var(--term-2)">l</span> nyc<span style="color:var(--term-4)">*</span>json.gz
-<span class="term-output">-rw-r--r-- 1 dst dst 16K Nov 26 11:58 <span style="color:var(--term-1);font-weight:bold">nyc-1.json.gz</span></span>
-<span class="term-output">-rw-r--r-- 1 dst dst 17K Nov 26 11:58 <span style="color:var(--term-1);font-weight:bold">nyc-10.json.gz</span></span>
-<span class="term-output">-rw-r--r-- 1 dst dst 15K Nov 26 11:58 <span style="color:var(--term-1);font-weight:bold">nyc-2.json.gz</span></span>
-<span class="term-output">-rw-r--r-- 1 dst dst 16K Nov 26 11:58 <span style="color:var(--term-1);font-weight:bold">nyc-3.json.gz</span></span>
-<span class="term-output">-rw-r--r-- 1 dst dst 17K Nov 26 11:58 <span style="color:var(--term-1);font-weight:bold">nyc-4.json.gz</span></span>
-<span class="term-output">-rw-r--r-- 1 dst dst 14K Nov 26 11:58 <span style="color:var(--term-1);font-weight:bold">nyc-5.json.gz</span></span>
-<span class="term-output">-rw-r--r-- 1 dst dst 16K Nov 26 11:58 <span style="color:var(--term-1);font-weight:bold">nyc-6.json.gz</span></span>
-<span class="term-output">-rw-r--r-- 1 dst dst 15K Nov 26 11:58 <span style="color:var(--term-1);font-weight:bold">nyc-7.json.gz</span></span>
-<span class="term-output">-rw-r--r-- 1 dst dst 17K Nov 26 11:58 <span style="color:var(--term-1);font-weight:bold">nyc-8.json.gz</span></span>
-<span class="term-output">-rw-r--r-- 1 dst dst 18K Nov 26 11:58 <span style="color:var(--term-1);font-weight:bold">nyc-9.json.gz</span></span></code></pre>
+<span class="term-output">-rw-r--r-- 1 dst dst 16K Dec  2 15:43 <span style="color:var(--term-1);font-weight:bold">nyc-1.json.gz</span></span>
+<span class="term-output">-rw-r--r-- 1 dst dst 17K Dec  2 15:43 <span style="color:var(--term-1);font-weight:bold">nyc-10.json.gz</span></span>
+<span class="term-output">-rw-r--r-- 1 dst dst 15K Dec  2 15:43 <span style="color:var(--term-1);font-weight:bold">nyc-2.json.gz</span></span>
+<span class="term-output">-rw-r--r-- 1 dst dst 16K Dec  2 15:43 <span style="color:var(--term-1);font-weight:bold">nyc-3.json.gz</span></span>
+<span class="term-output">-rw-r--r-- 1 dst dst 17K Dec  2 15:43 <span style="color:var(--term-1);font-weight:bold">nyc-4.json.gz</span></span>
+<span class="term-output">-rw-r--r-- 1 dst dst 14K Dec  2 15:43 <span style="color:var(--term-1);font-weight:bold">nyc-5.json.gz</span></span>
+<span class="term-output">-rw-r--r-- 1 dst dst 16K Dec  2 15:43 <span style="color:var(--term-1);font-weight:bold">nyc-6.json.gz</span></span>
+<span class="term-output">-rw-r--r-- 1 dst dst 15K Dec  2 15:43 <span style="color:var(--term-1);font-weight:bold">nyc-7.json.gz</span></span>
+<span class="term-output">-rw-r--r-- 1 dst dst 17K Dec  2 15:43 <span style="color:var(--term-1);font-weight:bold">nyc-8.json.gz</span></span>
+<span class="term-output">-rw-r--r-- 1 dst dst 18K Dec  2 15:43 <span style="color:var(--term-1);font-weight:bold">nyc-9.json.gz</span></span></code></pre>
 
 <p>Note that <code>jq -c '.[]'</code> is used to flatten the array of JSON objects so that there’s one object per line, with a total of 100 lines per file. Using <code>zcat</code><span class="citation" data-cites="zcat"><a href="#fn10" class="footnote-ref" id="fnref10" role="doc-noteref"><sup>10</sup></a></span>, you directly print the contents of a compress file:</p>
 <pre class="term-output" style="font-size:0.83em"><code><span class="term-prompt" data-prompt="$ "></span><span style="color:var(--term-2)">zcat</span> <span style="text-decoration:underline">nyc-1.json.gz</span> | <span style="color:var(--term-2)">trim</span>
@@ -1862,7 +1867,7 @@ Figure&nbsp;8.3: GNU Parallel stores output in separate files with the <code>--r
       &nbsp;
     </div>   
     <div class="nav-footer-center">
-<p>Rendered with <a href="https://quarto.org">Quarto</a> and <a href="https://quarto-term.jeroenjanssens.com">quarto-term</a>. Last updated on November 30, 2026.</p>
+<p>Rendered with <a href="https://quarto.org">Quarto</a> and <a href="https://quarto-term.jeroenjanssens.com">quarto-term</a>. Last updated on December 2, 2026.</p>
 <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/jeroenjanssens/data-science-at-the-command-line/edit/main/book/2.5e/chapter-8-parallel-pipelines.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/jeroenjanssens/data-science-at-the-command-line/blob/main/book/2.5e/chapter-8-parallel-pipelines.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></div>
     <div class="nav-footer-right">
       &nbsp;

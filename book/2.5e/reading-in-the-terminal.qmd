@@ -6,7 +6,7 @@ extensions:
       # A bigger terminal for the reader, with a smaller font so it still fits
       cols: 100
       rows: 28
-      font-size: 0.66em
+      font-size: 0.6em
 ---
 
 # Reading This Book in the Terminal {#reading-in-the-terminal .unnumbered}
