@@ -1,0 +1,5 @@
+/.quarto/
+**/*.quarto_ipynb
+
+# The recording is copied to book/2.5e/
+/dsatcl-demo.cast
