@@ -19,3 +19,7 @@ package-lock.json
 
 .ipynb_checkpoints/
 __pycache__/
+
+# The reader (Rust)
+/reader/target/
+/reader/dist/

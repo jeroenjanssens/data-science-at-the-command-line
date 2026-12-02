@@ -1,0 +1,18 @@
+[package]
+name = "dsatcl"
+version.workspace = true
+edition.workspace = true
+description = "Read Data Science at the Command Line in the terminal"
+license = "MIT AND CC-BY-NC-ND-4.0"
+authors.workspace = true
+repository.workspace = true
+homepage = "https://dsatcl.jeroenjanssens.com"
+readme = "README.md"
+publish = false
+
+[[bin]]
+name = "dsatcl"
+path = "src/main.rs"
+
+[dependencies]
+tomes = { path = "..", features = ["book"] }

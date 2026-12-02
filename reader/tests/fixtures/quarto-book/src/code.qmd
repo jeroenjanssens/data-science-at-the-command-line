@@ -1,0 +1,43 @@
+# Code
+
+```python
+def hello(name: str) -> str:
+    # Say hello
+    return f"Hello, {name}!"  # trailing
+```
+
+::: {.panel-tabset}
+## R
+
+```r
+x <- c(1, 2, 3)
+```
+
+## Python
+
+```python
+x = [1, 2, 3]
+```
+:::
+
+::: {.callout-warning collapse="true"}
+## Collapsed warning
+
+Hidden body.
+:::
+
+::: {.callout-tip}
+## A tip
+Shown body.
+:::
+
+![A circle](circle.svg){#fig-circle width=50%}
+
+See @fig-circle.
+
+::: {.column-margin}
+A margin note.
+:::
+
+Term
+: Definition of the term.

@@ -1,0 +1,5 @@
+# Preface {.unnumbered}
+
+This is a fixture with a footnote[^1] and a link to @sec-tables.
+
+[^1]: The footnote text, with `code`.

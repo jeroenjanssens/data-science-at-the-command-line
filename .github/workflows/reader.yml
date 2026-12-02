@@ -1,0 +1,50 @@
+name: Reader
+
+# Tests the terminal reader (reader/) whenever it or the rendered book changes
+on:
+  push:
+    branches: [main]
+    paths:
+      - "reader/**"
+      - "book/2.5e/_book/**"
+      - ".github/workflows/reader.yml"
+  pull_request:
+    paths:
+      - "reader/**"
+      - "book/2.5e/_book/**"
+      - ".github/workflows/reader.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: reader
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: reader
+      - run: cargo fmt --check
+        if: runner.os == 'Linux'
+      - run: cargo clippy --workspace --all-targets
+      - run: cargo test --workspace
+      - name: Smoke test
+        shell: bash
+        run: |
+          cargo run --quiet -p dsatcl -- --version
+          cargo run --quiet -p dsatcl -- toc | head -5
+          cargo run --quiet -p dsatcl -- cat 5 --color never | head -5
+          cargo run --quiet -p dsatcl -- search csvsql -n 1
+          cargo run --quiet -p tomes -- --version
+          cargo run --quiet -p tomes -- -b tests/fixtures/quarto-book/_book toc

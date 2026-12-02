@@ -8,3 +8,5 @@
 This repository contains the full text, data, and scripts used in the second edition of the book *Data Science at the Command Line* by Jeroen Janssens. The book is licensed under the Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License.
 
 You can read the book for free at https://dsatcl.jeroenjanssens.com.
+
+You can also read it in your terminal, with `uvx dsatcl`. The same reader, `uvx tomes`, reads any book made with Quarto (see [reader/](reader/)).

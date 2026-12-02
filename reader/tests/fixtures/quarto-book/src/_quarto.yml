@@ -1,0 +1,13 @@
+project:
+  type: book
+book:
+  title: "Fixture Book"
+  chapters:
+    - index.qmd
+    - part: "Part One"
+      chapters:
+        - tables.qmd
+        - code.qmd
+format:
+  html:
+    theme: cosmo

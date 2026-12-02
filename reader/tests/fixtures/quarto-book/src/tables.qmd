@@ -1,0 +1,37 @@
+# Tables {#sec-tables}
+
+| Tool | Description | Version |
+|:-----|:------------|--------:|
+| jq | Command-line JSON processor | 1.8.1 |
+| csvkit | A suite of utilities for converting to and working with CSV, the king of tabular file formats | 2.0.1 |
+| xsv | Fast CSV toolkit | 0.13.0 |
+
+: Some tools {#tbl-tools}
+
+See @tbl-tools.
+
++-----------+---------------------------+
+| Grid      | Table                     |
++===========+===========================+
+| Multi     | - a list                  |
+| line      | - in a cell               |
++-----------+---------------------------+
+
+```{=html}
+<table><thead><tr><th colspan="2">Span</th><th>C</th></tr></thead>
+<tbody><tr><td>1</td><td>2</td><td>3</td></tr></tbody></table>
+```
+
+## Math
+
+Inline $e^{i\pi} + 1 = 0$ and display:
+
+$$
+\sum_{i=1}^n x_i
+$$
+
+## Wide
+
+| a | b | c | d | e | f | g | h | i | j | k | l |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| alpha-alpha | bravo-bravo | charlie-charlie | delta-delta | echo-echo | foxtrot-foxtrot | golf-golf | hotel-hotel | india-india | juliet-juliet | kilo-kilo | lima-lima |

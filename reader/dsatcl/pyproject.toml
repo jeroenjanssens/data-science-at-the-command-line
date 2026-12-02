@@ -1,0 +1,34 @@
+# The `dsatcl` binary: the tomes reader with Data Science at the Command Line
+# built in, so `uvx dsatcl` opens the book right away (and offline).
+[build-system]
+requires = ["maturin>=1.9,<2"]
+build-backend = "maturin"
+
+[project]
+name = "dsatcl"
+description = "Read Data Science at the Command Line in your terminal"
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT AND CC-BY-NC-ND-4.0" }
+authors = [{ name = "Jeroen Janssens" }]
+keywords = ["data science", "command line", "book", "terminal", "tui"]
+classifiers = [
+    "Environment :: Console",
+    "Intended Audience :: Education",
+    "Intended Audience :: Science/Research",
+    "Operating System :: MacOS",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Rust",
+    "Topic :: Education",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+]
+dynamic = ["version"]
+
+[project.urls]
+Homepage = "https://dsatcl.jeroenjanssens.com"
+Repository = "https://github.com/jeroenjanssens/data-science-at-the-command-line"
+
+[tool.maturin]
+bindings = "bin"
+strip = true
