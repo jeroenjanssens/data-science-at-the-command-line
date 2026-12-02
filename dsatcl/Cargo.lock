@@ -3522,7 +3522,7 @@ checksum = "fd3ca314f692efd6c868f8408f53fe444634a845f96c028b97d35f6a1f79f0ee"
 [[package]]
 name = "tomes"
 version = "0.1.0"
-source = "git+https://github.com/jeroenjanssens/tomes?tag=v0.1.0#138ddf87a1b183a678633b78c2f4fb2a19f4fe66"
+source = "git+https://github.com/jeroenjanssens/tomes?tag=v0.1.0#af73565021c7ffac5fbcd44bebfbe169e519db8e"
 dependencies = [
  "anyhow",
  "avt",

@@ -102,8 +102,8 @@ jobs:
           source .venv/bin/activate 2>/dev/null || source .venv/Scripts/activate
           uv pip install --no-index --find-links dist dsatcl
           dsatcl --version
-          dsatcl toc | head -5
-          dsatcl cat 5 --color never | head -5
+          dsatcl toc > out.txt && head -n 5 out.txt
+          dsatcl cat 5 --color never > out.txt && head -n 5 out.txt
           dsatcl search csvsql -n 1
 
   publish-pypi:

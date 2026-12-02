@@ -40,6 +40,6 @@ jobs:
         shell: bash
         run: |
           ./target/release/dsatcl --version
-          ./target/release/dsatcl toc | head -5
-          ./target/release/dsatcl cat 5 --color never | head -5
+          ./target/release/dsatcl toc > out.txt && head -n 5 out.txt
+          ./target/release/dsatcl cat 5 --color never > out.txt && head -n 5 out.txt
           ./target/release/dsatcl search csvsql -n 1

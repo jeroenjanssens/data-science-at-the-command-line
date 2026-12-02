@@ -31,9 +31,20 @@ fn main() {
     // For --version: when the embedded book was last updated
     let vars = manifest.join("../book/2.5e/_variables.yml");
     println!("cargo::rerun-if-changed={}", vars.display());
-    let updated = fs::read_to_string(&vars).ok().and_then(|s| {
-        s.lines().find_map(|l| l.strip_prefix("last-updated:").map(|v| v.trim().trim_matches('"').to_string()))
-    });
+    // _variables.yml is written when the book renders (it isn't committed);
+    // otherwise the footer of the rendered book says when
+    let updated = fs::read_to_string(&vars)
+        .ok()
+        .and_then(|s| {
+            s.lines().find_map(|l| l.strip_prefix("last-updated:").map(|v| v.trim().trim_matches('"').to_string()))
+        })
+        .or_else(|| {
+            let html = fs::read_to_string(book.join("index.html")).ok()?;
+            let at = html.find("Last updated on ")? + "Last updated on ".len();
+            let rest = &html[at..];
+            let end = rest.find(['.', '<'])?;
+            Some(rest[..end].trim().to_string())
+        });
     let version = env!("CARGO_PKG_VERSION");
     let long = match (embed, updated) {
         (true, Some(u)) => format!("{version} (book last updated on {u})"),
