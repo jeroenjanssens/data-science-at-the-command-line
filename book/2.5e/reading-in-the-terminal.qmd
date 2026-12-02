@@ -139,8 +139,6 @@ By default, `dsatcl` uses the colors of your terminal, so the book looks like ev
 #| label: colors
 #| fullscreen: true
 #| style.chrome: "dsatcl"
-ctrl-w #! literal: false
-w #! enter: false
 space #! literal: false
 l #! enter: false, hold: 1
 ```
