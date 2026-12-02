@@ -1,11 +1,14 @@
 # Plan: read the book in the terminal (TUI)
 
-Status: **implemented, not released** (2026-12-02). The code is in `reader/`
-(see `reader/README.md`). Since then the reader is called **tomes** (any Quarto
-book, `uvx tomes`), and **dsatcl** is tomes with this book built in
-(`uvx dsatcl`): two PyPI packages from one Cargo workspace. **Next**: tomes on
-its own with a website, and an appendix in the book (§9). What's done and what
-isn't:
+Status: **released** (2026-12-02), see §9.
+
+- **The reader:** **tomes** (https://github.com/jeroenjanssens/tomes,
+  https://tomes.jeroenjanssens.com) reads any Quarto book.
+- **This repository:** keeps **dsatcl** (`dsatcl/`), which is tomes with this
+  book built in.
+- **The book:** has an appendix, "Reading This Book in the Terminal".
+
+What was done in the first round, and what isn't done:
 
 - **Done**:
   - parsing Quarto and quarto-term HTML (this book plus a fixture book with

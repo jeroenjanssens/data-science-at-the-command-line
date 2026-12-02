@@ -53,6 +53,10 @@ jobs:
           target: ${{ matrix.target }}
           manylinux: ${{ matrix.manylinux }}
           args: --release --locked --out dist
+      # maturin builds Linux wheels in a container, as root
+      - name: Own the wheels
+        if: runner.os == 'Linux'
+        run: sudo chown -R "$(id -u):$(id -g)" dsatcl/dist
       - name: The binary on its own
         shell: bash
         working-directory: dsatcl
