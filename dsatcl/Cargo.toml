@@ -22,7 +22,7 @@ default = ["book"]
 book = []
 
 [dependencies]
-tomes = { git = "https://github.com/jeroenjanssens/tomes", branch = "main" }
+tomes = { git = "https://github.com/jeroenjanssens/tomes", tag = "v0.1.0" }
 rust-embed = { version = "8", features = ["interpolate-folder-path", "compression"] }
 
 [build-dependencies]

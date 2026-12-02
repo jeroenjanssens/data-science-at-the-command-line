@@ -3522,7 +3522,7 @@ checksum = "fd3ca314f692efd6c868f8408f53fe444634a845f96c028b97d35f6a1f79f0ee"
 [[package]]
 name = "tomes"
 version = "0.1.0"
-source = "git+https://github.com/jeroenjanssens/tomes?branch=main#09e1eba5da4e6b2270b26430b382a558291c9071"
+source = "git+https://github.com/jeroenjanssens/tomes?tag=v0.1.0#138ddf87a1b183a678633b78c2f4fb2a19f4fe66"
 dependencies = [
  "anyhow",
  "avt",
@@ -3532,6 +3532,7 @@ dependencies = [
  "dirs",
  "ego-tree",
  "image",
+ "libc",
  "nucleo-matcher",
  "open",
  "portable-pty",
