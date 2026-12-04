@@ -1,6 +1,6 @@
 [package]
 name = "dsatcl"
-version = "0.2.0"
+version = "0.3.0"
 edition = "2021"
 description = "Read Data Science at the Command Line in the terminal"
 license = "MIT AND CC-BY-NC-ND-4.0"
@@ -22,7 +22,7 @@ default = ["book"]
 book = []
 
 [dependencies]
-tomes = { git = "https://github.com/jeroenjanssens/tomes", tag = "v0.2.0" }
+tomes = { git = "https://github.com/jeroenjanssens/tomes", tag = "v0.3.0" }
 rust-embed = { version = "8", features = ["interpolate-folder-path", "compression"] }
 
 [build-dependencies]

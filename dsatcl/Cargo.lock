@@ -787,7 +787,7 @@ checksum = "75b325c5dbd37f80359721ad39aca5a29fb04c89279657cffdda8736d0c0b9d2"
 
 [[package]]
 name = "dsatcl"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "image",
  "rust-embed",
@@ -3630,8 +3630,8 @@ checksum = "fd3ca314f692efd6c868f8408f53fe444634a845f96c028b97d35f6a1f79f0ee"
 
 [[package]]
 name = "tomes"
-version = "0.2.0"
-source = "git+https://github.com/jeroenjanssens/tomes?tag=v0.2.0#6c6cba0593f6c690d7e771a8cf00e5e221d31358"
+version = "0.3.0"
+source = "git+https://github.com/jeroenjanssens/tomes?tag=v0.3.0#e2b79d316c871649b63bc7adfcc24af97005d3ca"
 dependencies = [
  "anyhow",
  "avt",
