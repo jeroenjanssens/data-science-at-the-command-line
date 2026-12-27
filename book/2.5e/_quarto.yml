@@ -72,7 +72,9 @@ format:
   html:
     # bookdown turned bare URLs into links; keep doing that
     from: markdown+autolink_bare_uris
-    include-in-header: favicon.html
+    include-in-header:
+      - favicon.html
+      - analytics.html
     code-copy: true
     # Light and dark mode, with a toggle; start in the reader's system preference
     theme:
